@@ -1,486 +1,599 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DeepLook – Underwater drones for Mediterranean aquaculture</title>
-<meta name="description" content="DeepLook builds low-cost underwater drones (ROVs) to inspect nets and cages on Europe's Mediterranean fish farms.">
-<meta property="og:title" content="DeepLook – Underwater drones for Mediterranean aquaculture">
-<meta property="og:description" content="Affordable underwater inspection for Europe's fish farms.">
-<meta property="og:image" content="../img/rov-v1.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepLook — Drone sous-marin d'inspection pour l'aquaculture et les ports</title>
+<meta name="description" content="DeepLook conçoit un ROV d'inspection sous-marine pour les fermes aquacoles, les ports et les infrastructures en mer. Basé à Toulon.">
+<meta property="og:title" content="DeepLook — La précision scientifique au service de l'exploration sous-marine">
+<meta property="og:description" content="ROV d'inspection sous-marine conçu à Toulon pour l'aquaculture et les ports.">
+<meta property="og:image" content="img/render.jpg">
+<link rel="icon" href="img/logo_icon.png">
+<style>html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;color:#0A192F;background:#fff}h1,h2,h3{font-family:Montserrat,sans-serif}[hidden]{display:none!important}</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--abyss:#020c18;--navy:#06223a;--deep:#0b3a5c;--teal:#14d3c0;--cyan:#38bdf8;--light:#f3f8fb;--text:#0f1f2e;--muted:#5b6b7c;--radius:16px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.65;background:#fff;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
-h2{font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1.15;color:var(--navy);margin-bottom:16px;font-weight:800}
-.lead{color:var(--muted);font-size:1.08rem;max-width:660px;margin-bottom:48px}
-section{padding:110px 0;position:relative}
-.alt{background:var(--light)}
-.dark{background:var(--abyss);color:#fff}
-.dark h2{color:#fff}.dark .lead{color:#9fb6c8}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
-nav.scrolled{background:rgba(2,12,24,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 30px rgba(0,0,0,.25)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
-.logo{color:#fff;font-weight:800;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--cyan),var(--teal) 45%,var(--deep) 100%);box-shadow:0 0 18px rgba(20,211,192,.6)}
-.logo span{color:var(--teal)}
-nav ul{display:flex;gap:28px;list-style:none;align-items:center}
-nav ul a{color:#cfe3f0;text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s}
-nav ul a:hover{color:#fff}
-nav .cta{background:var(--teal);color:var(--abyss)!important;padding:9px 18px;border-radius:999px;font-weight:700}
-
-/* HERO */
-header{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;
-  background:radial-gradient(ellipse at 70% 30%,#0e5a7a 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,#0b3a5c 0%,transparent 50%),linear-gradient(180deg,#041a2e 0%,var(--abyss) 100%)}
-header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(56,189,248,.04) 0 2px,transparent 2px 120px);animation:rays 18s linear infinite;pointer-events:none}
-@keyframes rays{to{background-position:600px 0}}
-.bubbles span{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(56,189,248,.15));animation:rise linear infinite;opacity:.6}
-@keyframes rise{to{transform:translateY(-115vh) translateX(30px);opacity:0}}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2;padding-top:80px}
-.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.08;font-weight:800;letter-spacing:-1px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:1.15rem;color:#b9cfdf;max-width:540px;margin:24px 0 36px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--teal),var(--cyan));color:var(--abyss);padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 30px rgba(20,211,192,.35)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(20,211,192,.5)}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none;margin-left:12px}
-.btn.ghost:hover{border-color:#fff}
-.hero-img{position:relative}
-.hero-img::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(20,211,192,.45),transparent 65%);filter:blur(40px);animation:pulse 5s ease-in-out infinite}
-.hero-img img{position:relative;border-radius:24px;animation:float 6s ease-in-out infinite;box-shadow:0 30px 80px rgba(0,0,0,.5);mix-blend-mode:normal}
-.hero-img small{position:absolute;bottom:-14px;left:24px;background:rgba(2,12,24,.85);border:1px solid rgba(20,211,192,.4);padding:8px 14px;border-radius:999px;font-size:.8rem;color:#cfe3f0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-18px) rotate(1deg)}}
-@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
-.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;color:#7d97ab;font-size:.8rem;text-align:center}
-.scroll-hint b{display:block;width:22px;height:36px;border:2px solid #7d97ab;border-radius:12px;margin:8px auto 0;position:relative}
-.scroll-hint b::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;background:var(--teal);border-radius:2px;transform:translateX(-50%);animation:wheel 1.6s infinite}
-@keyframes wheel{to{transform:translate(-50%,12px);opacity:0}}
-
-/* STATS BAR */
-.stats{background:var(--navy);color:#fff;padding:46px 0}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.stat b{display:block;font-size:2.3rem;font-weight:800;background:linear-gradient(90deg,var(--teal),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:#9fb6c8;font-size:.92rem}
-
-/* CARDS */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.card{background:#fff;border:1px solid #e3ebf2;border-radius:var(--radius);padding:30px;transition:transform .3s,box-shadow .3s,border-color .3s}
-.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(6,34,58,.12);border-color:var(--teal)}
-.card .ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;color:var(--deep);background:linear-gradient(135deg,rgba(20,211,192,.15),rgba(56,189,248,.15));margin-bottom:18px}
-.card h3{color:var(--navy);font-size:1.15rem;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.97rem}
-.dark .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
-.dark .card h3{color:#fff}.dark .card p{color:#9fb6c8}
-
-/* SPLIT */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.split img{border-radius:var(--radius);box-shadow:0 30px 70px rgba(6,34,58,.18)}
-.checks{list-style:none;margin-top:20px}
-.checks li{padding:10px 0 10px 36px;position:relative;color:var(--text)}
-.checks li::before{content:"✓";position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.compare div{border-radius:12px;padding:18px}
-.compare .old{background:#fff1f1;border:1px solid #f6d4d4}
-.compare .new{background:#e8fbf8;border:1px solid #b6efe6}
-.compare h4{font-size:.95rem;margin-bottom:6px}
-.compare p{font-size:.9rem;color:var(--muted)}
-
-/* GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.gallery figure{position:relative;overflow:hidden;border-radius:var(--radius);cursor:zoom-in;background:#0b2236}
-.gallery figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.gallery figure:hover img{transform:scale(1.06)}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(2,12,24,.9));color:#fff;font-size:.88rem;font-weight:500;transform:translateY(8px);opacity:.92;transition:transform .3s}
-.gallery figure:hover figcaption{transform:none}
-.g1{grid-column:span 7;height:420px}.g2{grid-column:span 5;height:420px}
-.g3,.g4,.g5{grid-column:span 4;height:280px}
-.g6{grid-column:span 8;height:380px}.g7{grid-column:span 4;height:380px}
-.g6 img{object-fit:contain!important;background:#ecebe4}
-
-/* TIMELINE */
-.timeline{position:relative;max-width:760px}
-.timeline::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--teal),var(--cyan),rgba(56,189,248,.1))}
-.tl{position:relative;padding:0 0 34px 56px}
-.tl::before{content:"";position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--abyss);border:3px solid var(--teal)}
-.tl.done::before{background:var(--teal)}
-.tl .when{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
-.tl h4{color:#fff;font-size:1.08rem;margin:2px 0 4px}
-.tl p{color:#9fb6c8;font-size:.95rem}
-
-/* FOUNDER */
-.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
-.founder-img{position:relative}
-.founder-img img{border-radius:24px;box-shadow:0 30px 70px rgba(6,34,58,.25);aspect-ratio:4/5;object-fit:cover;object-position:75% 30%;width:100%}
-.founder-img .badge{position:absolute;right:-18px;bottom:30px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 15px 40px rgba(6,34,58,.18);font-size:.85rem}
-.founder-img .badge b{display:block;color:var(--navy);font-size:1rem}
-.founder h3{font-size:1.6rem;color:var(--navy);margin-bottom:4px}
-.founder .role{color:var(--teal);font-weight:600;margin-bottom:20px}
-.founder p{color:var(--muted);margin-bottom:16px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
-.tags span{background:var(--light);border:1px solid #dbe6ee;border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:500;color:var(--deep)}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.mini img{border-radius:12px;height:120px;width:100%;object-fit:cover;cursor:zoom-in;transition:transform .3s}
-.mini img:hover{transform:scale(1.04)}
-.btn.dark-btn{background:var(--navy);color:#fff;box-shadow:0 10px 30px rgba(6,34,58,.25)}
-
-/* CONTACT */
-.contact{text-align:center;background:radial-gradient(ellipse at 50% 0%,#0e5a7a,transparent 60%),var(--abyss);color:#fff}
-.contact h2{color:#fff}
-.contact .lead{color:#9fb6c8;margin:0 auto 40px}
-.asks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px;text-align:left}
-.asks div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px}
-.asks b{display:block;margin-bottom:6px}
-.asks p{color:#9fb6c8;font-size:.9rem}
-footer{background:#010811;color:#5f7a8f;text-align:center;padding:26px;font-size:.85rem}
-footer a{color:#9fb6c8}
-
-.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
-.spec{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;background:rgba(255,255,255,.03)}
-.spec b{display:block;font-size:1.5rem;color:var(--teal);font-weight:800}.spec span{color:#9fb6c8;font-size:.88rem}
-.fin{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
-.bars{display:flex;align-items:flex-end;gap:18px;height:320px;padding:0 10px;border-bottom:2px solid #dbe6ee}
-.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bar i{display:block;width:100%;border-radius:10px 10px 0 0;background:linear-gradient(180deg,var(--cyan),var(--teal));height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
-.reveal.in .bar i{height:calc(var(--h) * .72)}
-.bar em{font-style:normal;font-weight:800;color:var(--navy);margin-bottom:8px;font-size:.95rem}
-.bar small{margin-top:10px;color:var(--muted);font-size:.85rem;font-weight:600}
-.bar u{text-decoration:none;color:var(--muted);font-size:.75rem}
-.kpis{display:grid;gap:14px}
-.kpi{background:#fff;border:1px solid #e3ebf2;border-radius:14px;padding:20px}
-.kpi b{display:block;font-size:1.7rem;font-weight:800;color:var(--navy)}.kpi span{color:var(--muted);font-size:.9rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:22px;max-width:760px}
-@media(max-width:900px){.specs{grid-template-columns:1fr 1fr}.fin{grid-template-columns:1fr}}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 18px;font-size:.82rem;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.stack{width:100%;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden;height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
-.reveal.in .stack{height:calc(var(--h) * .8)}
-.stack b{display:block;min-height:2px}
-.table-wrap{overflow-x:auto;margin-top:50px;background:#fff;border:1px solid #e3ebf2;border-radius:var(--radius)}
-.pl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
-.pl th,.pl td{padding:12px 16px;text-align:right;border-bottom:1px solid #eef3f7}
-.pl th:first-child,.pl td:first-child{text-align:left;color:var(--text)}
-.pl th{background:var(--navy);color:#fff;font-weight:600}
-.pl td{color:var(--muted)}
-.pl tr.hl td{font-weight:800;color:var(--navy);background:#e8fbf8}
-.bom{list-style:none;margin-top:10px}
-.bom li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #e3ebf2;font-size:.9rem;color:var(--muted)}
-.bom li b{color:var(--navy);white-space:nowrap}
-.bom li.us{color:var(--deep);font-weight:600}.bom li.us b{color:var(--teal)}
-.bom.plain li{display:block}
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-
-/* LIGHTBOX */
-#lb{position:fixed;inset:0;background:rgba(2,12,24,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:30px;cursor:zoom-out}
-#lb.on{display:flex}
-#lb img{max-height:90vh;max-width:92vw;border-radius:12px}
-
-@media(max-width:900px){
-  .hero,.split,.founder{grid-template-columns:1fr}
-  .hero-img{order:-1;max-width:460px}
-  nav ul li:not(:last-child){display:none}
-  .stats .wrap,.asks{grid-template-columns:1fr 1fr}
-  .gallery figure{grid-column:span 12!important;height:260px!important}
-  .founder-img .badge{right:10px}
-  section{padding:80px 0}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media (max-width:820px),(hover:none){
-  nav.scrolled,.hero-img small{-webkit-backdrop-filter:none;backdrop-filter:none}
-  nav.scrolled{background:rgba(2,12,24,.97)}
-  .hero-img::before{filter:none;animation:none}
-  *{animation-iteration-count:1!important}
-}
+body{margin:0;background:#fff}
+a{color:#0A192F}a:hover{color:#0A192F}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em}
+:focus-visible{outline:3px solid #00B8D4;outline-offset:3px;border-radius:6px}
+.dl-btn{min-height:44px;padding:10px 20px;border-radius:999px;font:600 15px Inter,sans-serif;cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out,transform .1s ease-out}
+.dl-btn:active{transform:scale(.97)}
+.dl-cta{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:12px 26px;border-radius:999px;font-weight:600;text-decoration:none;transition:background-color .2s ease-out}
+.dl-cta.main{background:#0A192F;color:#fff}.dl-cta.main:hover{background:#1D3354;color:#fff}
+.dl-cta.cyan{background:#00E5FF;color:#0A192F}.dl-cta.cyan:hover{background:#6BF0FF;color:#0A192F}
+.dl-link{color:#0A192F;font-weight:600;text-decoration:none;border-bottom:2px solid #00E5FF}
+.dl-skip{position:absolute;left:-9999px;top:8px}.dl-skip:focus{left:8px;z-index:9;background:#0A192F;color:#fff;padding:10px 16px}
+.dl-viewer canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+@keyframes dlRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.dl-rise{animation:dlRise .9s cubic-bezier(.2,.7,.2,1) both .15s}
+@media (prefers-reduced-motion:reduce){.dl-rise{animation:none}}
+@media (max-width:700px){.dl-h1{font-size:56px!important}.dl-h2{font-size:36px!important}.dl-tag{font-size:20px!important}.dl-hero-cap{height:auto!important;padding-top:24px!important;padding-bottom:12px!important}section:not(#top)>div{padding-top:72px!important;padding-bottom:72px!important}}
+html{scroll-padding-top:72px}
+@media (max-width:700px){nav[aria-label="Navigation principale"] a[style*="#3C4A63"]{display:none!important}}
+.dl-num{font-variant-numeric:tabular-nums}
 </style>
+
 </head>
 <body>
 
-<nav id="nav"><div class="wrap">
-  <a class="logo" href="#"><i></i>Deep<span>Look</span></a>
-  <ul>
-    <li><a href="#problem">Problem</a></li>
-    <li><a href="#solution">Solution</a></li>
-    <li><a href="#market">Market</a></li>
-    <li><a href="#numbers">Numbers</a></li>
-    <li><a href="#competition">Competition</a></li>
-    <li><a href="#founder">Founder</a></li>
-    <li><a class="cta" href="#contact">Contact</a></li>
-  </ul>
-</div></nav>
+<div style="background:#fff;color:#0A192F;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6">
+<a href="#main" class="dl-skip">Aller au contenu</a>
 
-<header>
-  <div class="bubbles" id="bubbles"></div>
-  <div class="wrap hero">
-    <div class="reveal in">
-      <span class="eyebrow">Underwater robotics · Mediterranean aquaculture</span>
-      <h1>Affordable underwater inspection<br><em>for Europe's fish farms.</em></h1>
-      <p>DeepLook builds low-cost underwater drones (ROVs) that let Mediterranean sea-bass and sea-bream farms inspect nets, cages and moorings every week, without sending divers down.</p>
-      <a class="btn" href="#market">Why Europe, why now →</a>
-      <a class="btn ghost" href="#founder">Meet the founder</a>
-    </div>
-    <div class="hero-img reveal in d2">
-      <img src="../img/rov-v1.jpg" alt="SOLIDWORKS render of the DeepLook ROV">
-      <small>DeepLook ROV · SOLIDWORKS 3D render</small>
-    </div>
-  </div>
-  <div class="scroll-hint">Explore<b></b></div>
+<header style="position:sticky;top:0;z-index:20;background:#ffffffd9;backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #E4E8EF">
+<nav aria-label="Navigation principale" style="max-width:1120px;margin:0 auto;padding:10px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Montserrat,sans-serif;font-weight:700;font-size:20px;color:#0A192F"><img src="img/logo_icon.png" alt="" style="width:40px;height:34px;object-fit:contain">DeepLook</a>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;font-size:15px">
+<a href="#technologie" style="text-decoration:none;color:#3C4A63">Le ROV</a>
+<a href="#technologie" style="text-decoration:none;color:#3C4A63">Technologie</a>
+<a href="#clients" style="text-decoration:none;color:#3C4A63">Pour qui</a>
+<a href="#feuille" style="text-decoration:none;color:#3C4A63">Feuille de route</a>
+<a href="#equipe" style="text-decoration:none;color:#3C4A63">Équipe</a>
+<a href="#contact" class="dl-cta main" style="min-height:40px;padding:8px 18px;font-size:15px">Contact</a>
+</div>
+</nav>
 </header>
 
-<div class="stats"><div class="wrap">
-  <div class="stat reveal"><b data-count="1" data-suffix=" Mt">0</b><span>EU aquaculture output in 2024</span></div>
-  <div class="stat reveal d1"><b data-count="65" data-suffix=" %">0</b><span>of it from Spain, France, Greece &amp; Italy</span></div>
-  <div class="stat reveal d2"><b data-count="123">0</b><span>cage-farming companies in Greece alone</span></div>
-  <div class="stat reveal d3"><b data-count="4" data-suffix="K">0</b><span>camera on every DeepLook ROV</span></div>
-</div></div>
+<main id="main">
+<section id="top" aria-label="Présentation du ROV DeepLook" id="dlHeroOuter" style="position:relative;background:#F5F7FA;height:240vh">
+<div id="dlHeroSticky" style="position:sticky;top:61px;height:calc(100vh - 61px);overflow:hidden;display:flex;flex-direction:column">
+<div class="dl-hero-cap" style="flex:0 0 auto;height:360px;box-sizing:border-box;padding:40px 28px 0;text-align:center">
+<div data-step="0">
+<div class="dl-rise">
+<h1 class="dl-h1" style="margin:0 0 14px;font-size:96px;line-height:1;font-weight:800">DeepLook</h1>
+<p class="dl-tag" style="margin:0 auto 28px;font-family:Montserrat,sans-serif;font-weight:600;font-size:28px;line-height:1.25;max-width:20em;color:#3C4A63">La précision scientifique au service de l'exploration sous-marine.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+<a href="#technologie" class="dl-cta main">Découvrir le ROV</a>
+<a href="#contact" class="dl-cta cyan">Recevoir le dossier investisseur</a>
+</div>
+<p style="margin:18px auto 0;font-size:14px;color:#4A5875">Prototype fonctionnel, piloté en direct devant le jury du Demo Day StarTech Incubator (2026).</p>
+</div>
+</div>
+<div data-step="1" hidden>
+<div class="dl-rise"><h2 class="dl-h2" style="margin:0 0 12px;font-size:56px;line-height:1.08">Une capsule étanche.</h2><p style="margin:0 auto;font-size:20px;color:#3C4A63;max-width:30em">PVC Ø 110 mm et couvercles en aluminium usiné protègent toute l'électronique.</p></div>
+</div>
+<div data-step="2" hidden>
+<div class="dl-rise"><h2 class="dl-h2" style="margin:0 0 12px;font-size:56px;line-height:1.08">Six propulseurs. Cinq axes.</h2><p style="margin:0 auto;font-size:20px;color:#3C4A63;max-width:30em">Quatre propulseurs vectorisés et deux verticaux pour tenir sa position face au courant.</p></div>
+</div>
+<div data-step="3" hidden>
+<div class="dl-rise"><h2 class="dl-h2" style="margin:0 0 12px;font-size:56px;line-height:1.08">Conçu, simulé, assemblé par nous.</h2><p style="margin:0 auto;font-size:20px;color:#3C4A63;max-width:30em">Plans SolidWorks, simulation CFD et prototype fonctionnel sur banc de test.</p></div>
+</div>
+</div>
+<div style="flex:1 1 auto;min-height:260px;position:relative"><div class="dl-viewer" id="dlHeroViewer" role="img" aria-label="Le ROV DeepLook tourne et ses pièces s'écartent au fil du défilement" style="position:absolute;inset:0"></div>
+<div id="dlNoGL" hidden><img src="img/render.jpg" alt="Rendu du ROV DeepLook" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></div></div>
+<div aria-hidden="true" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:8px">
+<span class="dl-dot" data-dot="0"></span><span class="dl-dot" data-dot="1"></span><span class="dl-dot" data-dot="2"></span><span class="dl-dot" data-dot="3"></span>
+</div>
+</div>
+</section>
 
-<section id="problem"><div class="wrap">
-  <span class="eyebrow reveal">The problem</span>
-  <h2 class="reveal">Europe's sea cages are still inspected by hand.</h2>
-  <p class="lead reveal">Most Mediterranean finfish farms are small and medium-sized companies. They rely on divers to check their nets, and that model doesn't scale.</p>
-  <div class="grid">
-    <div class="card reveal"><div class="ico">01</div><h3>Dangerous work</h3><p>Repeated dives in currents and low visibility. Hard to staff, costly to insure, regulated more tightly every year.</p></div>
-    <div class="card reveal d1"><div class="ico">02</div><h3>Too rare, too short</h3><p>Dives last 30–45 minutes and stop in bad weather, so nets are checked far less often than they should be.</p></div>
-    <div class="card reveal d2"><div class="ico">03</div><h3>Costly escapes</h3><p>One undetected hole can release tonnes of fish. Escapes are a financial loss and a growing environmental and regulatory issue in the EU.</p></div>
-  </div>
-</div></section>
+<section aria-labelledby="pb" style="background:#0A192F;color:#fff">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="pb" class="dl-h2" style="margin:0 0 64px;font-size:56px;line-height:1.08;max-width:15em">Chaque inspection sous-marine envoie encore un plongeur dans l'eau.</h2>
+<dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px">
+<div><dt style="font-family:'Titillium Web',sans-serif;font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#00E5FF">4–5 h</dt><dd style="margin:12px 0 0;color:#C3CADB;font-size:17px">d'inspection au maximum par jour et par plongeur.</dd></div>
+<div><dt style="font-family:'Titillium Web',sans-serif;font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#00E5FF">24 h/24</dt><dd style="margin:12px 0 0;color:#C3CADB;font-size:17px">c'est ce que permet un ROV, sans exposer personne.</dd></div>
+<div><dt style="font-family:'Titillium Web',sans-serif;font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#00E5FF">−70 %</dt><dd style="margin:12px 0 0;color:#C3CADB;font-size:17px">de coût visé par rapport à une inspection en plongée.</dd></div>
+</dl>
+</div>
+</section>
 
-<section id="solution" class="alt"><div class="wrap split">
-  <div class="reveal">
-    <span class="eyebrow">Our solution</span>
-    <h2>A ROV built for the farm, priced for the farm.</h2>
-    <p class="lead" style="margin-bottom:10px">Industrial ROVs are built for oil &amp; gas and priced accordingly. DeepLook is designed from day one for one job: frequent, routine inspection of fish-farm cages, at a price an SME farm can justify.</p>
-    <ul class="checks">
-      <li><b>6-thruster vectored propulsion</b> for stable positioning along a net in current</li>
-      <li><b>Onboard 4K camera</b> for nets, cages, moorings and anchors</li>
-      <li><b>Simple to operate</b>: farm staff are trained to fly it, no diver needed</li>
-      <li><b>Inspection reports</b> to track net condition over time and document compliance</li>
-    </ul>
-    <div class="compare">
-      <div class="old"><h4>Divers</h4><p>Human risk, short dives, weather-dependent, verbal reports.</p></div>
-      <div class="new"><h4>DeepLook</h4><p>No one in the water, longer missions, 4K video and a digital report every time.</p></div>
-    </div>
-  </div>
-  <div class="reveal d2"><img decoding="async" loading="lazy" src="../img/rov-final.jpg" alt="Assembled DeepLook ROV prototype with 6 thrusters"></div>
-</div></section>
+<section id="technologie" aria-labelledby="tk" style="background:#0A192F;color:#fff">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="tk" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:15em">Conçu pour voir ce que personne ne voit.</h2>
+<p style="margin:0 0 64px;color:#C3CADB;max-width:36em">Six propulseurs, une capsule étanche et une électronique embarquée, pilotés depuis la surface en temps réel.</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px">
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">6</div><p style="margin:10px 0 0;color:#C3CADB;font-size:17px">propulseurs : 4 horizontaux vectorisés, 2 verticaux.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">5</div><p style="margin:10px 0 0;color:#C3CADB;font-size:17px">degrés de liberté : avance, latéral, plongée, lacet, roulis.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1;color:#00E5FF">4K</div><p style="margin:10px 0 0;color:#C3CADB;font-size:17px">caméra pour lire chaque maille de filet.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">IA</div><p style="margin:10px 0 0;color:#C3CADB;font-size:17px">embarquée, en développement, pour repérer les anomalies.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">3D</div><p style="margin:10px 0 0;color:#C3CADB;font-size:17px">métrologie, en développement, pour mesurer les structures inspectées.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">PID</div><p style="margin:10px 0 0;color:#C3CADB;font-size:17px">stabilisation, câble Ethernet et vidéo en direct.</p></div>
+</div>
+</div>
+</section>
 
-<section id="market"><div class="wrap">
-  <span class="eyebrow reveal">Market · Europe first, Italy as launch market</span>
-  <h2 class="reveal">The Mediterranean is where Europe farms fish at sea.</h2>
-  <p class="lead reveal">EU aquaculture is concentrated in four countries, and sea bass and sea bream, farmed in open-sea cages, are its Mediterranean backbone.</p>
-  <div class="grid">
-    <div class="card reveal"><div class="ico">IT</div><h3>Italy: launch market</h3><p>Italy is Europe's largest consumer of sea bass, and open-sea farming is being pushed by new EU funding and dedicated aquaculture zones. Close to our Toulon base, with a growing number of offshore projects that will need inspection from day one.</p></div>
-    <div class="card reveal d1"><div class="ico">GR</div><h3>Greece: the volume</h3><p>Europe's leading producer of sea bass and sea bream, with over a hundred cage-farming companies. The largest single market for net inspection in the EU.</p></div>
-    <div class="card reveal d2"><div class="ico" style="width:auto;padding:0 14px">ES · HR · FR</div><h3>Spain, Croatia, France</h3><p>Spain is the EU's largest aquaculture producer; Croatia's cage farming has grown fastest in a decade and sells largely to Italy; France is our home base.</p></div>
-  </div>
-  <p class="lead reveal" style="margin:40px 0 0;font-size:.95rem">Beyond fish farms, the same drone serves ports, dams, offshore wind and marine research: adjacent markets we will open once the core product is proven.</p>
-</div></section>
+<section aria-labelledby="cp" style="background:#fff">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="cp" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:15em">Du croquis au prototype.</h2>
+<p style="margin:0 0 56px;color:#4A5875;max-width:36em">Chaque étape a été menée par notre équipe : du premier dessin au carnet jusqu'au ROV piloté à la manette.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px 24px;margin-bottom:96px">
+<figure style="margin:0"><img src="img/sketch.jpg" alt="Croquis manuscrit du concept du ROV avec cotes" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:#F5F7FA"><figcaption style="margin-top:12px;font-size:16px"><span style="font-family:'Titillium Web',sans-serif;font-weight:700;color:#0A192F">01</span> <span style="color:#4A5875">Le croquis du concept.</span></figcaption></figure>
+<figure style="margin:0"><img src="img/plan_alu.jpg" alt="Plan technique et bride en aluminium usinée avec joints toriques" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:#F5F7FA"><figcaption style="margin-top:12px;font-size:16px"><span style="font-family:'Titillium Web',sans-serif;font-weight:700;color:#0A192F">02</span> <span style="color:#4A5875">Plans cotés selon ISO 2768.</span></figcaption></figure>
+<figure style="margin:0"><img src="img/usinage.jpg" alt="Tube étanche en PVC et couvercles en aluminium usinés" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:#F5F7FA"><figcaption style="margin-top:12px;font-size:16px"><span style="font-family:'Titillium Web',sans-serif;font-weight:700;color:#0A192F">03</span> <span style="color:#4A5875">Capsule et couvercles usinés.</span></figcaption></figure>
+<figure style="margin:0"><img src="img/cablage.jpg" alt="Schéma de câblage : Raspberry Pi, caméra, Arduino, 6 ESC et 6 propulseurs" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:#F5F7FA"><figcaption style="margin-top:12px;font-size:16px"><span style="font-family:'Titillium Web',sans-serif;font-weight:700;color:#0A192F">04</span> <span style="color:#4A5875">Schéma de câblage complet.</span></figcaption></figure>
+<figure style="margin:0"><img src="img/thruster_test.jpg" alt="Test d'un propulseur imprimé en 3D sur table" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:#F5F7FA"><figcaption style="margin-top:12px;font-size:16px"><span style="font-family:'Titillium Web',sans-serif;font-weight:700;color:#0A192F">05</span> <span style="color:#4A5875">Essai d'un propulseur.</span></figcaption></figure>
+<figure style="margin:0"><img src="img/proto_top.jpg" alt="Prototype câblé avec six propulseurs, vue de dessus" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:#F5F7FA"><figcaption style="margin-top:12px;font-size:16px"><span style="font-family:'Titillium Web',sans-serif;font-weight:700;color:#0A192F">06</span> <span style="color:#4A5875">Prototype assemblé.</span></figcaption></figure>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:16px">
+<caption style="text-align:left;font-family:Montserrat,sans-serif;font-weight:700;font-size:22px;padding-bottom:16px;color:#0A192F">Nomenclature</caption>
+<thead><tr style="text-align:left;color:#4A5875;font-size:14px"><th scope="col" style="padding:10px 0;border-bottom:1px solid #D5DBE5;font-weight:500">Pièce</th><th scope="col" style="padding:10px 12px;border-bottom:1px solid #D5DBE5;font-weight:500">Matière</th><th scope="col" style="padding:10px 0;border-bottom:1px solid #D5DBE5;font-weight:500;text-align:right">Dimensions</th></tr></thead>
+<tbody style="font-family:'Titillium Web',sans-serif;font-size:17px">
+<tr><th scope="row" style="text-align:left;font-weight:600;padding:14px 0;border-bottom:1px solid #EEF1F6">Support de châssis</th><td style="padding:14px 12px;border-bottom:1px solid #EEF1F6">Plexiglass</td><td style="padding:14px 0;border-bottom:1px solid #EEF1F6;text-align:right">400 × 364 × 5 mm</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:600;padding:14px 0;border-bottom:1px solid #EEF1F6">Corps de capsule</th><td style="padding:14px 12px;border-bottom:1px solid #EEF1F6">PVC</td><td style="padding:14px 0;border-bottom:1px solid #EEF1F6;text-align:right">Ø 110 × 400 mm</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:600;padding:14px 0;border-bottom:1px solid #EEF1F6">Couvercles avant et arrière</th><td style="padding:14px 12px;border-bottom:1px solid #EEF1F6">Aluminium</td><td style="padding:14px 0;border-bottom:1px solid #EEF1F6;text-align:right">Ø 110 mm</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:600;padding:14px 0;border-bottom:1px solid #EEF1F6">Hélice du propulseur</th><td style="padding:14px 12px;border-bottom:1px solid #EEF1F6">PLA</td><td style="padding:14px 0;border-bottom:1px solid #EEF1F6;text-align:right">68 mm</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:600;padding:14px 0;border-bottom:1px solid #EEF1F6">Tuyère du propulseur</th><td style="padding:14px 12px;border-bottom:1px solid #EEF1F6">PLA</td><td style="padding:14px 0;border-bottom:1px solid #EEF1F6;text-align:right">Ø 88 mm</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:600;padding:14px 0;border-bottom:1px solid #EEF1F6">Batterie</th><td style="padding:14px 12px;border-bottom:1px solid #EEF1F6">Lithium 4S3P</td><td style="padding:14px 0;border-bottom:1px solid #EEF1F6;text-align:right">BMS 100 A</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
 
-<section class="alt"><div class="wrap">
-  <span class="eyebrow reveal">Business model</span>
-  <h2 class="reveal">Not just a drone. A complete underwater service.</h2>
-  <p class="lead reveal">Selling ROVs is only one part of DeepLook. Most of our value comes from the services we deliver around them, with recurring contracts.</p>
-  <div class="grid">
-    <div class="card reveal"><div class="ico">1</div><h3>Inspection as a Service</h3><p>Our team inspects nets, cages and moorings for the farm on a regular schedule, with a 4K video and a report every time. No upfront cost for the customer.</p></div>
-    <div class="card reveal d1"><div class="ico">2</div><h3>Maintenance contracts</h3><p>Yearly contracts to maintain, repair and upgrade the ROVs used by our customers, so their equipment is always ready to dive.</p></div>
-    <div class="card reveal d2"><div class="ico">3</div><h3>Custom solutions</h3><p>Tailor-made underwater systems for marine-sector companies with specific needs: ports, offshore structures, research, special sensors or tools.</p></div>
-    <div class="card reveal d3"><div class="ico">4</div><h3>ROV sales</h3><p>For companies that want their own drone: the ROV with training, delivered with a maintenance contract.</p></div>
-  </div>
-</div></section>
+<section aria-labelledby="dd" style="background:#F5F7FA">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="dd" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:15em">Démontré en public, piloté en direct.</h2>
+<p style="margin:0 0 48px;color:#4A5875;max-width:36em">Au Demo Day de StarTech Incubator, le ROV a été piloté devant le jury, avec la vidéo de sa caméra et ses données en temps réel à l'écran.</p>
+<img src="img/demo_live.jpg" alt="Démonstration en direct du ROV au Demo Day : pilotage à la manette et tableau de bord affiché sur grand écran" style="display:block;width:100%;aspect-ratio:1400/543;object-fit:cover;border-radius:24px;margin-bottom:20px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:center">
+<img src="img/demo_proto.jpg" alt="Le prototype DeepLook exposé sur sa caisse de transport au Demo Day" style="display:block;width:100%;aspect-ratio:1400/750;object-fit:cover;border-radius:24px">
+<div style="padding:8px 8px 8px 16px">
+<p style="margin:0 0 20px;font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;line-height:1.25">Tableau de bord maison : vidéo, attitude, profondeur, température et journal de commandes.</p>
+<p style="margin:0;color:#4A5875;font-size:16px">Demo Day StarTech Incubator, 2026.</p>
+</div>
+</div>
+</div>
+</section>
 
-<section id="numbers" class="alt"><div class="wrap">
-  <span class="eyebrow reveal">The numbers · 5-year estimate</span>
-  <h2 class="reveal">Built on real component prices and real market prices.</h2>
-  <p class="lead reveal">A bottom-up estimate: what one professional DeepLook ROV costs to build, what customers pay today for inspection, and what the business looks like over five years.</p>
+<section id="clients" aria-labelledby="cl" style="background:#F5F7FA">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="cl" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:15em">Un marché européen en croissance.</h2>
+<p style="margin:0 0 56px;color:#4A5875;max-width:36em">Nous démarrons sur la côte méditerranéenne française, puis nous ouvrons les grands bassins aquacoles d'Europe du Sud.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<div style="background:#fff;border-radius:24px;padding:32px"><h3 style="margin:0 0 10px;font-size:22px">Fermes aquacoles</h3><p style="margin:0;color:#4A5875;font-size:16px">Cages de bar et de daurade, parcs conchylicoles : filets et ancrages contrôlés sans plongée.</p></div>
+<div style="background:#fff;border-radius:24px;padding:32px"><h3 style="margin:0 0 10px;font-size:22px">Ports</h3><p style="margin:0;color:#4A5875;font-size:16px">Quais, coques et ouvrages portuaires inspectés en sécurité.</p></div>
+<div style="background:#fff;border-radius:24px;padding:32px"><h3 style="margin:0 0 10px;font-size:22px">Maintenance maritime</h3><p style="margin:0;color:#4A5875;font-size:16px">Des rapports d'inspection clairs et exploitables, à chaque intervention.</p></div>
+<div style="background:#fff;border-radius:24px;padding:32px"><h3 style="margin:0 0 10px;font-size:22px">Infrastructures offshore</h3><p style="margin:0;color:#4A5875;font-size:16px">Fondations, câbles et structures immergées suivis régulièrement.</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-top:88px">
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">4,6 Md€</div><p style="margin:10px 0 0;color:#4A5875;font-size:17px">valeur de l'aquaculture dans l'Union européenne en 2024.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">66 %</div><p style="margin:10px 0 0;color:#4A5875;font-size:17px">de la production aquacole de l'UE vient d'Espagne, de France, de Grèce et d'Italie.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">≈ 400</div><p style="margin:10px 0 0;color:#4A5875;font-size:17px">fermes de bar et de daurade en cages en Grèce, en Espagne et en Italie.</p></div>
+<div><div style="font-family:'Titillium Web',sans-serif;font-size:56px;font-weight:700;line-height:1">1,2 Md$</div><p style="margin:10px 0 0;color:#4A5875;font-size:17px">marché européen des ROV en 2030, en croissance de 7,3 % par an.</p></div>
+</div>
+<p style="margin:40px 0 0;color:#4A5875;font-size:14px">Sources : Eurostat (2025, 2026), Frontiers in Aquaculture (2024), MarketsandMarkets (2025).</p>
+</div>
+</section>
 
-  <div class="fin" style="align-items:start">
-    <div class="reveal">
-      <h3 style="color:var(--navy);margin-bottom:6px">Revenue by stream (€k)</h3>
-      <div class="legend"><span><i style="background:#14d3c0"></i>Inspection service</span><span><i style="background:#38bdf8"></i>ROV sales</span><span><i style="background:#0b3a5c"></i>Maintenance</span><span><i style="background:#f59e0b"></i>Custom projects</span></div>
-      <div class="bars">
-        <div class="bar"><em>49</em><div class="stack" style="--h:5%"><b style="flex:15;background:#f59e0b"></b><b style="flex:34;background:#14d3c0"></b></div><small>Year 1</small></div>
-        <div class="bar"><em>209</em><div class="stack" style="--h:22%"><b style="flex:30;background:#f59e0b"></b><b style="flex:7;background:#0b3a5c"></b><b style="flex:28;background:#38bdf8"></b><b style="flex:144;background:#14d3c0"></b></div><small>Year 2</small></div>
-        <div class="bar"><em>419</em><div class="stack" style="--h:44%"><b style="flex:60;background:#f59e0b"></b><b style="flex:19;background:#0b3a5c"></b><b style="flex:70;background:#38bdf8"></b><b style="flex:270;background:#14d3c0"></b></div><small>Year 3</small></div>
-        <div class="bar"><em>682</em><div class="stack" style="--h:72%"><b style="flex:90;background:#f59e0b"></b><b style="flex:38;background:#0b3a5c"></b><b style="flex:126;background:#38bdf8"></b><b style="flex:428;background:#14d3c0"></b></div><small>Year 4</small></div>
-        <div class="bar"><em>952</em><div class="stack" style="--h:100%"><b style="flex:120;background:#f59e0b"></b><b style="flex:66;background:#0b3a5c"></b><b style="flex:196;background:#38bdf8"></b><b style="flex:570;background:#14d3c0"></b></div><small>Year 5</small></div>
-      </div>
-    </div>
-    <div class="kpis">
-      <div class="kpi reveal"><b>Year 1–2</b><span>profitable from the start: EBITDA ≈ +€14k in year 1 and +€28k in year 2, then +€69k in year 3</span></div>
-      <div class="kpi reveal d1"><b>~€20k</b><span>start-up need for the first service ROVs and certification, covered by grants and prizes, no debt</span></div>
-      <div class="kpi reveal d2"><b>~50%</b><span>gross margin on each ROV sold (≈ €3,500 cost, €7,000 price)</span></div>
-    </div>
-  </div>
+<section aria-labelledby="me" style="background:#0A192F;color:#fff">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="me" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:15em">Un service d'inspection, pas seulement un drone.</h2>
+<p style="margin:0 0 64px;color:#C3CADB;max-width:36em">Nos clients paient pour un résultat : des structures inspectées et un rapport fiable. Le revenu devient récurrent.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:40px">
+<div style="border-top:1px solid #2A3B5C;padding-top:24px"><h3 style="margin:0 0 8px;font-size:21px">Inspection à la demande</h3><p style="margin:0;color:#C3CADB;font-size:16px">Notre équipe intervient et livre un rapport vidéo 4K.</p></div>
+<div style="border-top:1px solid #2A3B5C;padding-top:24px"><h3 style="margin:0 0 8px;font-size:21px">Contrat de maintenance</h3><p style="margin:0;color:#C3CADB;font-size:16px">Des passages réguliers pour suivre l'état des installations.</p></div>
+<div style="border-top:1px solid #2A3B5C;padding-top:24px"><h3 style="margin:0 0 8px;font-size:21px">ROV et abonnement IA</h3><p style="margin:0;color:#C3CADB;font-size:16px">Le drone, plus l'analyse automatique des images.</p></div>
+<div style="border-top:1px solid #2A3B5C;padding-top:24px"><h3 style="margin:0 0 8px;font-size:21px">Solutions sur mesure</h3><p style="margin:0;color:#C3CADB;font-size:16px">Conception mécatronique adaptée à chaque besoin.</p></div>
+</div>
+<h3 style="margin:88px 0 28px;font-size:30px">Pourquoi DeepLook</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:40px">
+<p style="margin:0;font-size:19px;color:#fff"><strong style="color:#00E5FF;font-weight:600">Sur mesure.</strong> <span style="color:#C3CADB">Une conception mécatronique adaptée à chaque milieu.</span></p>
+<p style="margin:0;font-size:19px;color:#fff"><strong style="color:#00E5FF;font-weight:600">Accessible.</strong> <span style="color:#C3CADB">Un prix pensé pour les PME maritimes, loin des ROV industriels.</span></p>
+<p style="margin:0;font-size:19px;color:#fff"><strong style="color:#00E5FF;font-weight:600">Proche.</strong> <span style="color:#C3CADB">Basé à Toulon : maintenance et support technique en France.</span></p>
+</div>
+</div>
+</section>
 
-  <div class="table-wrap reveal">
-    <table class="pl">
-      <thead><tr><th>€k</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th></tr></thead>
-      <tbody>
-        <tr><td>Inspection days sold</td><td>40</td><td>160</td><td>300</td><td>450</td><td>600</td></tr>
-        <tr><td>ROVs sold</td><td>0</td><td>4</td><td>10</td><td>18</td><td>28</td></tr>
-        <tr><td>Maintenance contracts</td><td>0</td><td>6</td><td>16</td><td>32</td><td>55</td></tr>
-        <tr><td>Custom projects</td><td>1</td><td>2</td><td>4</td><td>6</td><td>8</td></tr>
-        <tr class="hl"><td>Revenue</td><td>49</td><td>209</td><td>419</td><td>682</td><td>952</td></tr>
-        <tr><td>Direct costs (operations, hardware, travel)</td><td>−18</td><td>−71</td><td>−145</td><td>−230</td><td>−324</td></tr>
-        <tr><td>Team (fully loaded)</td><td>0</td><td>−75</td><td>−150</td><td>−230</td><td>−310</td></tr>
-        <tr><td>R&amp;D, certification, insurance, marketing</td><td>−18</td><td>−35</td><td>−55</td><td>−80</td><td>−105</td></tr>
-        <tr class="hl"><td>EBITDA</td><td>+14</td><td>+28</td><td>+69</td><td>+142</td><td>+212</td></tr>
-        <tr><td>Equipment (service ROVs, boat)</td><td>−10</td><td>−7</td><td>−27</td><td>−10</td><td>−10</td></tr>
-      </tbody>
-    </table>
-  </div>
+<section id="feuille" aria-labelledby="fr" style="background:#fff">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="fr" class="dl-h2" style="margin:0 0 56px;font-size:56px;line-height:1.08">Où nous en sommes.</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px">
+<li style="border-top:4px solid #0A192F;padding-top:18px"><p style="margin:0;font-family:'Titillium Web',sans-serif;font-size:17px;font-weight:600;color:#4A5875">Étape 1 · Fait</p><h3 style="margin:6px 0 6px;font-size:20px">Conception et CFD</h3><p style="margin:0;color:#4A5875;font-size:16px">Plans SolidWorks et simulation hydrodynamique.</p></li>
+<li style="border-top:4px solid #0A192F;padding-top:18px"><p style="margin:0;font-family:'Titillium Web',sans-serif;font-size:17px;font-weight:600;color:#4A5875">Étape 2 · Fait</p><h3 style="margin:6px 0 6px;font-size:20px">Prototype assemblé</h3><p style="margin:0;color:#4A5875;font-size:16px">Électronique, propulseurs et pilotage testés sur banc.</p></li>
+<li style="border-top:4px solid #00E5FF;padding-top:18px"><p style="margin:0;font-family:'Titillium Web',sans-serif;font-size:17px;font-weight:600;color:#0A192F">Étape 3 · En cours</p><h3 style="margin:6px 0 6px;font-size:20px">Validation en milieu réel</h3><p style="margin:0;color:#4A5875;font-size:16px">Tests d'étanchéité et de mobilité en mer.</p></li>
+<li style="border-top:4px solid #D5DBE5;padding-top:18px"><p style="margin:0;font-family:'Titillium Web',sans-serif;font-size:17px;font-weight:600;color:#4A5875">Étape 4</p><h3 style="margin:6px 0 6px;font-size:20px">5 sites pilotes</h3><p style="margin:0;color:#4A5875;font-size:16px">Atelier, 6 premiers drones et tests chez des clients en France.</p></li>
+<li style="border-top:4px solid #D5DBE5;padding-top:18px"><p style="margin:0;font-family:'Titillium Web',sans-serif;font-size:17px;font-weight:600;color:#4A5875">Étape 5</p><h3 style="margin:6px 0 6px;font-size:20px">Europe du Sud</h3><p style="margin:0;color:#4A5875;font-size:16px">Lancement commercial en Italie, en Grèce et en Espagne.</p></li>
+</ol>
+<div style="margin-top:80px;background:#F5F7FA;border-radius:28px;padding:56px 40px;text-align:center">
+<h3 style="margin:0 0 12px;font-size:36px;line-height:1.15">Nous levons [MONTANT] €.</h3>
+<p style="margin:0 auto 28px;color:#4A5875;max-width:34em">Les fondateurs ont déjà investi leurs propres fonds. Ce financement monte l'atelier, construit les 6 premiers drones et équipe 5 sites pilotes.</p>
+<a href="#contact" class="dl-cta main">Recevoir le dossier investisseur</a>
+</div>
+</div>
+</section>
 
-  <div class="grid" style="margin-top:50px">
-    <div class="card reveal">
-      <h3>Cost of one ROV (≈ €3,500)</h3>
-      <ul class="bom">
-        <li><span>6 × Blue Robotics T200 thruster + ESC</span><b>€1,615</b></li>
-        <li><span>Hull, waterproof enclosure, penetrators</span><b>€450</b></li>
-        <li><span>Tether 100 m + surface box</span><b>€500</b></li>
-        <li><span>Raspberry Pi 5, sensors, 4K camera</span><b>€300</b></li>
-        <li><span>LED lights</span><b>€250</b></li>
-        <li><span>Li-ion battery pack + charger</span><b>€200</b></li>
-        <li><span>Assembly, testing, packaging</span><b>€185</b></li>
-      </ul>
-    </div>
-    <div class="card reveal d1">
-      <h3>Our prices vs. the market</h3>
-      <ul class="bom">
-        <li><span>Chasing M2 Pro (consumer-pro, EU retail)</span><b>€4,400</b></li>
-        <li><span>Chasing M2 Pro Max (EU retail)</span><b>€8,000</b></li>
-        <li><span>Blueye X3 (professional)</span><b>~$22,000</b></li>
-        <li class="us"><span>DeepLook ROV + training</span><b>€7,000</b></li>
-        <li class="us"><span>DeepLook inspection day (2 operators, report)</span><b>€800–950</b></li>
-        <li class="us"><span>DeepLook maintenance contract / year</span><b>€1,200</b></li>
-        <li class="us"><span>Custom project (average)</span><b>€15,000</b></li>
-      </ul>
-    </div>
-    <div class="card reveal d2">
-      <h3>Key assumptions</h3>
-      <ul class="bom plain">
-        <li>A diver costs $500–800 per day before boat, supervisor and insurance; a dive team is a multiple of that.</li>
-        <li>Lean, service-first plan: no hire before revenue. Year 2: about 16 farms buying 10 inspection days a year; Greece alone has over 120 cage-farming companies.</li>
-        <li>Founder unpaid in year 1 (student, incubated). One operator hired in year 2, paid from service revenue.</li>
-        <li>Direct cost of €250 per inspection day (travel, boat access, wear).</li>
-        <li>One custom project in year 1 (≈ €15k) with a marine-sector partner. No public grants counted in revenue.</li>
-      </ul>
-    </div>
-  </div>
-  <p class="note reveal">This is an estimate, not a result. Component prices: Blue Robotics T200 with Basic ESC, €269 at RobotShop EU. Competitor prices: EU retailers and US distributors, 2026. These numbers will be checked and updated during the 2027 pilot farms.</p>
-</div></section>
+<section id="equipe" aria-labelledby="eq" style="background:#fff;border-top:1px solid #EEF1F6">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="eq" class="dl-h2" style="margin:0 0 56px;font-size:56px;line-height:1.08">L'équipe.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#F5F7FA;border-radius:28px;padding:32px">
+<img src="img/bassam.jpg" alt="Portrait de BESSASSI Bassam" style="width:240px;height:240px;object-fit:cover;border-radius:20px;flex:0 0 240px">
+<div style="flex:1 1 320px;min-width:0;max-width:560px">
+<h3 style="margin:0 0 4px;font-size:30px">BESSASSI Bassam</h3>
+<p style="margin:0 0 14px;color:#0A192F;font-size:17px;font-weight:600">Fondateur et ingénieur principal</p>
+<p style="margin:0 0 14px;color:#4A5875;font-size:16px">Technicien Supérieur en Génie Mécatronique, élève ingénieur à l'ISEN Méditerranée (Toulon), certifié SolidWorks CSWP.</p>
+<p style="margin:0;color:#4A5875;font-size:16px">Il a conçu, usiné, câblé et programmé le ROV DeepLook.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:center;margin-top:20px;padding:0 32px">
+<div style="width:64px;height:64px;border-radius:50%;flex:0 0 64px;background:#E4E8EF" aria-hidden="true"></div>
+<div><h3 style="margin:0;font-size:20px">Siwar Guembri</h3><p style="margin:0;color:#4A5875;font-size:15px">Co-fondatrice</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;margin-top:80px">
+<div><h3 style="margin:0 0 14px;font-size:20px">Reconnaissance</h3><ul style="margin:0;padding-left:20px;color:#4A5875;font-size:16px;display:flex;flex-direction:column;gap:6px"><li>Incubé chez StarTech Incubator</li><li>1re place en fin de programme d'incubation, Demo Day StarTech Incubator (2026)</li><li>Démonstration en direct du ROV devant le jury</li></ul></div>
+<div><h3 style="margin:0 0 14px;font-size:20px">Écosystème</h3><ul style="margin:0;padding-left:20px;color:#4A5875;font-size:16px;display:flex;flex-direction:column;gap:6px"><li>ISEN Méditerranée, école d'ingénieurs à Toulon</li><li>Fab lab I-Lab Toulon pour le prototypage (découpe laser)</li><li>Candidat à TVT Innovation et à la French Tech Toulon</li><li>Candidat au statut étudiant-entrepreneur (Pépite Méditerranée)</li></ul></div>
 
-<section id="competition"><div class="wrap">
-  <span class="eyebrow reveal">Competition</span>
-  <h2 class="reveal">Where DeepLook fits.</h2>
-  <p class="lead reveal">Underwater robotics for aquaculture is a proven market: Norwegian salmon farming already relies on it. The Mediterranean SME segment is still underserved.</p>
-  <div class="grid">
-    <div class="card reveal"><h3>Salmon-industry robots</h3><p>Autonomous net cleaners and inspection systems built for large Norwegian salmon farms. Powerful, but designed and priced for a different industry and scale.</p></div>
-    <div class="card reveal d1"><h3>General-purpose mini-ROVs</h3><p>Affordable observation drones for hobbyists and many industries. Not designed around the daily workflow and reporting needs of a fish farm.</p></div>
-    <div class="card reveal d2" style="border-color:var(--teal)"><h3>DeepLook</h3><p>Built only for Mediterranean cage farming: robust enough for daily professional use, priced for SMEs, with inspection reports made for farm managers.</p></div>
-  </div>
-</div></section>
+<div><h3 style="margin:0 0 14px;font-size:20px">Nos valeurs</h3><p style="margin:0;color:#4A5875;font-size:16px">Innovation, précision technique, fiabilité, sécurité marine et durabilité.</p></div>
+</div>
+</div>
+</section>
 
-<section id="prototype" class="dark"><div class="wrap">
-  <span class="eyebrow reveal">From CAD to prototype</span>
-  <h2 class="reveal">Designed, modelled and built in-house.</h2>
-  <p class="lead reveal">SOLIDWORKS design, standard engineering drawings, 3D-printed thrusters, onboard electronics and software. Every part of the first prototype was made by the team.</p>
-  <div class="gallery">
-    <figure class="g1 reveal"><img decoding="async" loading="lazy" src="../img/rov-v1.jpg" alt="3D render of the ROV"><figcaption>Next-generation hull · SOLIDWORKS render</figcaption></figure>
-    <figure class="g2 reveal d1"><img decoding="async" loading="lazy" src="../img/rov-final.jpg" alt="Assembled ROV"><figcaption>Working prototype v1: waterproof tube and 6 thrusters</figcaption></figure>
-    <figure class="g3 reveal"><img decoding="async" loading="lazy" src="../img/propulseur-imprime.jpg" alt="3D-printed thruster"><figcaption>3D-printed ducted thruster</figcaption></figure>
-    <figure class="g4 reveal d1"><img decoding="async" loading="lazy" src="../img/batterie.jpg" alt="Battery pack"><figcaption>4S3P battery pack</figcaption></figure>
-    <figure class="g5 reveal d2"><img decoding="async" loading="lazy" src="../img/mep-tuyere.jpg" alt="Nozzle drawing"><figcaption>Thruster nozzle drawing</figcaption></figure>
-    <figure class="g6 reveal"><img decoding="async" loading="lazy" src="../img/mep-ensemble.jpg" alt="DeepLook ROV assembly drawing"><figcaption>DeepLook ROV assembly drawing and bill of materials</figcaption></figure>
-    <figure class="g7 reveal d1"><img decoding="async" loading="lazy" src="../img/mep-hublot.jpg" alt="Porthole ring drawing"><figcaption>Camera porthole ring</figcaption></figure>
-  </div>
-  <div class="specs">
-    <div class="spec reveal"><b>4K</b><span>live camera through the tether</span></div>
-    <div class="spec reveal d1"><b>6</b><span>thrusters (4 vectored), 5 degrees of freedom</span></div>
-    <div class="spec reveal d2"><b>4S3P</b><span>Li-ion battery pack</span></div>
-    <div class="spec reveal d3"><b>Pi</b><span>Raspberry Pi onboard computer</span></div>
-  </div>
-</div></section>
+<section id="contact" aria-labelledby="ct" style="background:#0A192F;color:#fff">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 380px;min-width:0">
+<h2 id="ct" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08">Parlons de votre projet.</h2>
+<p style="margin:0 0 28px;color:#C3CADB">Professionnel de la mer, investisseur ou membre d'un jury : demandez une démonstration ou notre dossier investisseur.</p>
+<p style="margin:0;font-size:17px;color:#C3CADB"><a href="mailto:bassamesassi@gmail.com" style="color:#fff;font-weight:600">bassamesassi@gmail.com</a><br><a href="tel:+33768782222" style="color:#fff;font-weight:600">07 68 78 22 22</a><br>Toulon, France</p>
+</div>
+<form style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px" id="dlForm">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;color:#C3CADB">Nom<input type="text" name="nom" autocomplete="name" required style="background:#13254A;border:1px solid #3A4E75;border-radius:12px;padding:12px 16px;color:#fff;font-size:17px;min-height:48px;box-sizing:border-box"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;color:#C3CADB">E-mail<input type="email" name="email" autocomplete="email" required style="background:#13254A;border:1px solid #3A4E75;border-radius:12px;padding:12px 16px;color:#fff;font-size:17px;min-height:48px;box-sizing:border-box"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;color:#C3CADB">Vous êtes<select name="profil" style="background:#13254A;border:1px solid #3A4E75;border-radius:12px;padding:12px 16px;color:#fff;font-size:17px;min-height:48px;box-sizing:border-box"><option>Professionnel de la mer</option><option>Investisseur</option><option>Membre d'un jury</option><option>Partenaire</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;color:#C3CADB">Message<textarea name="message" rows="4" style="background:#13254A;border:1px solid #3A4E75;border-radius:12px;padding:12px 16px;color:#fff;font-size:17px;font-family:inherit"></textarea></label>
+<button type="submit" class="dl-btn" style="align-self:flex-start;background:#00E5FF;color:#0A192F;border:0;padding:14px 28px;font-size:17px">Écrire à DeepLook</button>
+<div id="dlSent" hidden><p role="status" style="margin:0;color:#00E5FF;font-size:16px">Votre messagerie s'ouvre avec le message prêt. Envoyez-le, nous répondons sous 48 h.</p></div>
+</form>
+</div>
+</section>
+</main>
 
-<section class="dark" style="padding-top:0"><div class="wrap">
-  <span class="eyebrow reveal">Roadmap</span>
-  <h2 class="reveal">Where we are, where we are going.</h2>
-  <div class="timeline">
-    <div class="tl done reveal"><div class="when">June 2026</div><h4>Working prototype</h4><p>First ROV designed, built and presented as a final-year engineering project (ISET Djerba, Tunisia).</p></div>
-    <div class="tl done reveal"><div class="when">September 2026</div><h4>Incubator Demo Day</h4><p>Pitched at the StarTech Incubator Demo Day (EFE-Tunisia).</p></div>
-    <div class="tl done reveal"><div class="when">Autumn 2026</div><h4>Based in Toulon, France</h4><p>The founder joins ISEN Méditerranée, at the heart of France's leading naval and marine-robotics ecosystem.</p></div>
-    <div class="tl reveal"><div class="when">2027</div><h4>Pilot farms in Italy and France</h4><p>Field trials with first fish farms, product v2 based on their feedback, incubation and first funding.</p></div>
-    <div class="tl reveal"><div class="when">2028</div><h4>Commercial launch in the Mediterranean EU</h4><p>Inspection and maintenance contracts in Italy, Greece and Spain, and first custom projects for marine-sector companies.</p></div>
-  </div>
-</div></section>
+<footer style="background:#fff;border-top:1px solid #EEF1F6">
+<div style="max-width:1120px;margin:0 auto;padding:40px 28px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;color:#4A5875;font-size:15px">
+<img src="img/logo_full.png" alt="DeepLook, Professional Mechatronics" style="height:64px;width:auto">
+<nav aria-label="Liens du pied de page" style="display:flex;flex-wrap:wrap;gap:8px 24px">
+<a href="#technologie" style="color:#4A5875;text-decoration:none">Technologie</a>
+<a href="#clients" style="color:#4A5875;text-decoration:none">Pour qui</a>
+<a href="#feuille" style="color:#4A5875;text-decoration:none">Feuille de route</a>
+<a href="#equipe" style="color:#4A5875;text-decoration:none">Équipe</a>
+<a href="mailto:bassamesassi@gmail.com" style="color:#0A192F;font-weight:600;text-decoration:none">bassamesassi@gmail.com</a>
+</nav>
+<span>© 2026 DeepLook, Toulon</span>
+</div>
+</footer>
+</div>
 
-<section id="founder" class="alt"><div class="wrap founder">
-  <div class="founder-img reveal">
-    <img src="../img/demoday.jpg" alt="Bassam Sassi at the StarTech Demo Day">
-    <div class="badge"><b>CSWP</b>Certified SOLIDWORKS Professional</div>
-  </div>
-  <div class="reveal d1">
-    <span class="eyebrow">The founder</span>
-    <h3>Bassam Sassi</h3>
-    <div class="role">Founder · Mechatronics &amp; robotics</div>
-    <p>Bassam grew up in Gabès, on the Tunisian coast, where the sea is part of everyday working life. He graduated in Mechatronics from ISET Djerba with highest honours (4th in his class), and built the first DeepLook prototype as his final-year project.</p>
-    <p>He is now an engineering student at ISEN Méditerranée in Toulon, combining mechanical design, embedded systems and hands-on fabrication. He also teaches robotics and SOLIDWORKS, and is an active member of JCI, Jeune Ingénieur and IEEE.</p>
-    <div class="tags">
-      <span>SOLIDWORKS CSWP</span><span>Embedded systems</span><span>Raspberry Pi</span><span>3D printing</span><span>Machining</span><span>Python</span><span>FR · AR · EN</span>
-    </div>
-    <a class="btn dark-btn" href="../" target="_blank" rel="noopener">See full portfolio →</a>
-    <a class="btn ghost" style="color:var(--navy);border-color:#b8c8d6" href="../cv/CV_Bassam_Sassi.pdf" target="_blank" rel="noopener">Download CV</a>
-    <div class="mini">
-      <img decoding="async" loading="lazy" src="../img/swug-presentation.jpg" alt="Presenting at the SOLIDWORKS User Group">
-      <img decoding="async" loading="lazy" src="../img/equipe-prix.jpg" alt="Award-winning team with trophy">
-      <img decoding="async" loading="lazy" src="../img/maintenance-navale.jpg" alt="Naval maintenance on a tugboat" style="object-position:50% 30%">
-    </div>
-  </div>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-  <span class="eyebrow reveal">Join us</span>
-  <h2 class="reveal">What we are looking for</h2>
-  <p class="lead reveal">DeepLook is moving from prototype to field validation. We are looking for partners to get there.</p>
-  <div class="asks">
-    <div class="reveal"><b>Pilot farms</b><p>Sea-bass and sea-bream farms in Italy, France, Greece or Spain willing to test DeepLook.</p></div>
-    <div class="reveal d1"><b>Technical partners</b><p>Marine-robotics labs and industry partners.</p></div>
-    <div class="reveal d2"><b>Incubation &amp; mentoring</b><p>Programmes focused on the blue economy.</p></div>
-    <div class="reveal d3"><b>Investors</b><p>Business angels and funds passionate about the blue economy.</p></div>
-  </div>
-  <a class="btn reveal" href="mailto:bassamesassi@gmail.com?subject=DeepLook%20-%20Contact">bassamesassi@gmail.com</a>
-</div></section>
-
-<footer>© 2026 DeepLook · Toulon, France · <a href="../">Bassam Sassi's portfolio</a> · Market figures: Eurostat (2024), GFCM/FAO (2025)</footer>
-
-<div id="lb"><img decoding="async" loading="lazy" alt=""></div>
-
+<script src="js/three.min.js"></script>
+<script src="js/GLTFLoader.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script src="js/RoomEnvironment.js"></script>
 <script>
-// nav background on scroll
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
-// bubbles
-const b=document.getElementById('bubbles');
-for(let i=0;i<22;i++){const s=document.createElement('span');const z=6+Math.random()*18;
-  s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*15}s`;b.appendChild(s)}
-// reveal on scroll + counters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
-  e.target.querySelectorAll('[data-count]').forEach(c=>{const end=+c.dataset.count,suf=c.dataset.suffix||'',t0=performance.now();
-    const step=t=>{const p=Math.min((t-t0)/1600,1),v=Math.round(end*(1-Math.pow(1-p,3)));c.textContent=v.toLocaleString('fr-FR')+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
-  io.unobserve(e.target)}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// lightbox
-const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-document.querySelectorAll('.gallery img,.mini img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on')}));
-lb.addEventListener('click',()=>lb.classList.remove('on'));
+
+var DL_MODELS = {
+  rov: {
+    url: 'models/rov.glb', urlMobile: 'models/rov_mobile.glb', rotX: -Math.PI / 2,
+    cats: {
+      plexi: ['Support de châssis', 'Plaques en plexiglass découpées au laser, 400 × 364 × 5 mm.', 0xEEF3F6],
+      capsule: ['Capsule étanche', 'Corps en PVC Ø 110 × 400 mm qui protège toute l’électronique.', 0x16191C],
+      couvercle: ['Couvercles avant et arrière', 'Aluminium usiné Ø 110 mm avec gorges pour joints toriques.', 0xD3D8DD],
+      moteur: ['Moteurs brushless', 'Six propulseurs pilotés par ESC : 4 horizontaux vectorisés, 2 verticaux.', 0x2B2F34],
+      helice: ['Hélices et tuyères', 'Pièces imprimées en PLA, conçues et validées en simulation CFD.', 0x141619],
+      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x141619],
+      rail: ['Rails de fixation', 'Relient la capsule aux plaques du châssis.', 0xC2C8CE],
+      support: ['Supports', 'Pièces de fixation.', 0x9AA3AB]
+    }
+  },
+  motor: {
+    url: 'models/motor.glb', rotX: 0,
+    cats: {
+      chassis: ['Structure', 'Ossature qui porte la capsule et les propulseurs.', 0xEEF3F6],
+      plaque: ['Plats de support intérieur', 'Plexiglass 5 mm qui maintient l’électronique dans la capsule.', 0xF2F5F7],
+      couvercle: ['Couvercles avant et arrière', 'Aluminium Ø 110 mm avec joints toriques.', 0xD3D8DD],
+      batterie: ['Pack batterie 4S3P', '12 cellules lithium avec BMS 100 A.', 0x7A6AD8],
+      moteur: ['Moteurs brushless', 'Moteurs des propulseurs, pilotés par ESC.', 0x2B2F34],
+      helice: ['Hélices', 'Hélices en PLA à 11 cannelures.', 0x141619],
+      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x141619],
+      support: ['Supports', 'Pièces de fixation.', 0x9AA3AB]
+    }
+  }
+};
+var DL_GLTF = {};
+var DL_MOBILE = !!((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (window.innerWidth || 1200) < 820);
+function dlLoad(T, name, cb, err) {
+  var c = DL_GLTF[name];
+  if (c && c.scene) { cb(c.scene); return; }
+  if (c) { c.wait.push([cb, err]); return; }
+  c = DL_GLTF[name] = { wait: [[cb, err]] };
+  new T.GLTFLoader().load((DL_MOBILE && DL_MODELS[name].urlMobile) || DL_MODELS[name].url, function (g) {
+    g.scene.traverse(function (o) { if (o.isMesh) { o.geometry.computeVertexNormals(); o.geometry.computeBoundingBox(); } });
+    c.scene = g.scene; c.wait.forEach(function (w) { w[0](g.scene); }); c.wait = [];
+  }, undefined, function () { c.wait.forEach(function (w) { if (w[1]) w[1](); }); delete DL_GLTF[name]; });
+}
+function dlClamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function dlEase(x) { x = dlClamp(x); return x * x * (3 - 2 * x); }
+
+class Component {
+  componentDidMount() {
+    var self = this;
+    this._vh = Math.max(560, Math.min(window.innerHeight || 800, 1000));
+    this._onResize = function () { if (DL_MOBILE) return; var h = Math.max(560, Math.min(window.innerHeight || 800, 1000)); if (Math.abs(h - self._vh) > 40) { self._vh = h; self.forceUpdate(); } };
+    window.addEventListener('resize', this._onResize);
+    this.forceUpdate();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    ['_hero', '_lab'].forEach(function (k) {
+      var v = this[k]; if (!v) return;
+      cancelAnimationFrame(v.raf); if (v.ro) v.ro.disconnect();
+      if (v.controls) v.controls.dispose(); v.renderer.dispose();
+      var c = v.renderer.domElement; if (c.parentNode) c.parentNode.removeChild(c);
+      this[k] = null;
+    }, this);
+  }
+  st() { var s = this.state || {}; return { model: s.model || 'rov', explode: s.explode || 0, xray: !!s.xray, cat: s.cat || null, spin: s.spin !== false, step: s.step || 0 }; }
+  makeViewer(el, bg) {
+    var T = window.THREE;
+    var w = el.clientWidth || 800, h = el.clientHeight || 600;
+    var renderer;
+    try { renderer = new T.WebGLRenderer({ antialias: !DL_MOBILE, alpha: false, powerPreference: 'low-power' }); } catch (e) { return null; }
+    if (!renderer.getContext()) return null;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DL_MOBILE ? 1.5 : 2));
+    renderer.setSize(w, h);
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    el.appendChild(renderer.domElement);
+    var scene = new T.Scene();
+    scene.background = new T.Color(bg);
+    if (!DL_MOBILE) { var pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new T.RoomEnvironment(), 0.04).texture; }
+    else { scene.add(new T.AmbientLight(0xffffff, 0.55)); }
+    var sun = new T.DirectionalLight(0xffffff, 1.4); sun.position.set(300, 800, 400); scene.add(sun);
+    var rim = new T.DirectionalLight(0x00E5FF, 0.6); rim.position.set(-600, 200, -500); scene.add(rim);
+    scene.add(new T.HemisphereLight(0xffffff, 0xC9D1DD, 0.6));
+    var camera = new T.PerspectiveCamera(32, w / h, 1, 20000);
+    var v = { T: T, el: el, renderer: renderer, scene: scene, camera: camera, current: null, entry: null, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
+    v.ro = new ResizeObserver(function () { var W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; renderer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix(); });
+    v.ro.observe(el);
+    return v;
+  }
+  buildEntry(v, name, src) {
+    var T = v.T, def = DL_MODELS[name];
+    var root = src.clone(true); root.rotation.x = def.rotX;
+    var group = new T.Group(); group.add(root); group.updateMatrixWorld(true);
+    var box = new T.Box3().setFromObject(group), c = box.getCenter(new T.Vector3());
+    root.position.set(-c.x, -c.y, -c.z); group.updateMatrixWorld(true);
+    var mats = {}, meshes = [], counts = {}, all = new T.Box3();
+    Object.keys(def.cats).forEach(function (k) {
+      var glass = k === 'plexi' || k === 'plaque';
+      var metal = k === 'couvercle' || k === 'rail' || k === 'moteur';
+      mats[k] = new (DL_MOBILE ? T.MeshStandardMaterial : T.MeshPhysicalMaterial)({ color: def.cats[k][2], metalness: metal ? 0.9 : 0.05, roughness: glass ? 0.12 : (metal ? 0.3 : 0.6), clearcoat: glass ? 1 : 0.1, transparent: glass, opacity: glass ? 0.55 : 1, depthWrite: !glass, side: T.DoubleSide });
+    });
+    root.traverse(function (o) {
+      if (!o.isMesh) return;
+      var k = (o.name || '').split('__')[0]; if (!def.cats[k]) k = 'support';
+      counts[k] = (counts[k] || 0) + 1;
+      o.material = mats[k].clone(); o.userData.cat = k; o.userData.base = o.position.clone();
+      o.updateMatrix();
+      var bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrix);
+      o.userData.c = bb.getCenter(new T.Vector3()); all.union(bb);
+      meshes.push(o);
+    });
+    var mc = all.getCenter(new T.Vector3());
+    meshes.forEach(function (o) { o.userData.dir = o.userData.c.clone().sub(mc); });
+    var b2 = new T.Box3().setFromObject(group), sphere = b2.getBoundingSphere(new T.Sphere());
+    return { group: group, meshes: meshes, counts: counts, radius: sphere.radius, halfH: (b2.max.y - b2.min.y) / 2 };
+  }
+  setExplodeOn(entry, k) { entry.meshes.forEach(function (m) { m.position.copy(m.userData.base).addScaledVector(m.userData.dir, k); }); }
+
+  /* ---------- Hero: scroll-driven ---------- */
+  initHero(el) {
+    var self = this, T = window.THREE;
+    if (!T || !T.GLTFLoader || !T.RoomEnvironment) { setTimeout(function () { if (self._heroEl === el) self.initHero(el); }, 200); return; }
+    if (this._hero) return;
+    var v = this.makeViewer(el, 0xF5F7FA);
+    if (!v) { this.setState({ noGL: true }); return; }
+    this._hero = v;
+    v.renderer.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); cancelAnimationFrame(v.raf); self.setState({ noGL: true }); });
+    var sc = document.createElement('canvas'); sc.width = sc.height = 256; var g2 = sc.getContext('2d'); var gr = g2.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(10,25,47,0.32)'); gr.addColorStop(0.55, 'rgba(10,25,47,0.10)'); gr.addColorStop(1, 'rgba(10,25,47,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 256, 256);
+    var floor = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false })); floor.rotation.x = -Math.PI / 2; v.scene.add(floor);
+    dlLoad(T, 'rov', function (src) {
+      if (!self._hero) return;
+      v.entry = self.buildEntry(v, 'rov', src);
+      v.scene.add(v.entry.group);
+      floor.position.y = -v.entry.halfH - 1; floor.scale.set(v.entry.radius * 2.6, v.entry.radius * 1.9, 1);
+    }, function () { self.setState({ noGL: true }); });
+    var section = el.closest('section');
+    var t0 = performance.now(), lastStep = -1;
+    var loop = function () {
+      v.raf = requestAnimationFrame(loop);
+      var r = section.getBoundingClientRect(), vh = window.innerHeight || 800;
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      var span = r.height - vh;
+      var p = span > vh * 0.3 ? dlClamp(-r.top / span) : 0;
+      var step = p < 0.22 ? 0 : p < 0.5 ? 1 : p < 0.78 ? 2 : 3;
+      if (step !== lastStep) { lastStep = step; self.setState({ step: step }); }
+      if (v.entry) {
+        var R = v.entry.radius, t = (performance.now() - t0) / 1000;
+        var idle = v.calm ? 0 : Math.sin(t * 0.5) * 0.08;
+        v.entry.group.rotation.y = -0.6 + p * Math.PI * 1.6 + idle;
+        v.entry.group.position.y = 0;
+        var vf = v.camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * v.camera.aspect);
+        var d = R / Math.sin(Math.min(vf, hf) / 2) * 1.02;
+        v.camera.position.set(0, d * (0.38 - 0.2 * p), d);
+        v.camera.lookAt(0, 0, 0);
+      }
+      v.renderer.render(v.scene, v.camera);
+    };
+    loop();
+  }
+
+  /* ---------- Lab: free interactive viewer ---------- */
+  initLab(el) {
+    var self = this, T = window.THREE;
+    if (!T || !T.GLTFLoader || !T.OrbitControls || !T.RoomEnvironment) { setTimeout(function () { if (self._labEl === el) self.initLab(el); }, 200); return; }
+    if (this._lab) return;
+    var v = this._lab = this.makeViewer(el, 0xF5F7FA);
+    v.floor = new T.PolarGridHelper(900, 16, 10, 96, 0xC9D1DD, 0xDDE3EB); v.scene.add(v.floor);
+    v.cache = {}; v.ray = new T.Raycaster(); v.mouse = new T.Vector2(9, 9); v.hover = null;
+    var controls = v.controls = new T.OrbitControls(v.camera, v.renderer.domElement);
+    controls.enableDamping = true; controls.enableZoom = false; controls.autoRotate = !v.calm; controls.autoRotateSpeed = 1.0;
+    if (v.calm) this.setState({ spin: false });
+    var cv = v.renderer.domElement, last = 0, down = null;
+    cv.addEventListener('pointermove', function (e) {
+      var r = cv.getBoundingClientRect(); v.mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+      var now = performance.now(); if (now - last < 50) return; last = now; self.pick(false);
+    });
+    cv.addEventListener('pointerleave', function () { v.mouse.set(9, 9); self.pick(false); });
+    cv.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; });
+    cv.addEventListener('pointerup', function (e) { if (down && Math.abs(e.clientX - down[0]) + Math.abs(e.clientY - down[1]) < 5) self.pick(true); down = null; });
+    var loop = function () { v.raf = requestAnimationFrame(loop); controls.update(); v.renderer.render(v.scene, v.camera); };
+    loop();
+    this.loadLab(this.st().model);
+  }
+  loadLab(name) {
+    var v = this._lab; if (!v) return;
+    var self = this;
+    var place = function (entry) {
+      if (v.current) v.scene.remove(v.current);
+      v.current = entry.group; v.entry = entry; v.scene.add(entry.group);
+      v.floor.position.y = -entry.halfH - 4;
+      self.applyLook(); self.fit();
+      self.setState({ loading: false, counts: entry.counts });
+    };
+    if (v.cache[name]) { place(v.cache[name]); return; }
+    this.setState({ loading: true });
+    dlLoad(v.T, name, function (src) {
+      if (!self._lab) return;
+      v.cache[name] = self.buildEntry(v, name, src);
+      if (self.st().model === name) place(v.cache[name]);
+    }, function () { self.setState({ loading: false }); });
+  }
+  applyLook() {
+    var v = this._lab; if (!v || !v.entry) return;
+    var s = this.st(), sel = this._sel;
+    this.setExplodeOn(v.entry, s.explode / 100 * 1.4);
+    v.entry.meshes.forEach(function (m) {
+      var mat = m.material, glass = m.userData.cat === 'plexi' || m.userData.cat === 'plaque';
+      var dim = (s.cat && m.userData.cat !== s.cat);
+      mat.transparent = glass || s.xray || dim;
+      mat.opacity = dim ? 0.08 : (s.xray ? (glass ? 0.15 : 0.3) : (glass ? 0.4 : 1));
+      mat.depthWrite = !mat.transparent;
+      mat.emissive.setHex(m === sel ? 0x00A8BF : (m === v.hover ? 0x16324F : 0x000000));
+      mat.needsUpdate = true;
+    });
+  }
+  pick(click) {
+    var v = this._lab; if (!v || !v.entry) return;
+    v.ray.setFromCamera(v.mouse, v.camera);
+    var cat = this.st().cat;
+    var hits = v.ray.intersectObjects(v.entry.meshes.filter(function (m) { return !cat || m.userData.cat === cat; }), false);
+    var hit = hits.length ? hits[0].object : null;
+    if (click) {
+      this._sel = hit;
+      this.setState({ selCat: hit ? hit.userData.cat : null });
+      if (hit) { v.controls.autoRotate = false; this.setState({ spin: false }); }
+    }
+    if (hit !== v.hover || click) {
+      v.hover = hit; v.renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
+      this.setState({ hoverCat: hit ? hit.userData.cat : null });
+    }
+    this.applyLook();
+  }
+  fit(scale) {
+    var v = this._lab; if (!v || !v.current) return;
+    var T = v.T, s = new T.Box3().setFromObject(v.current).getBoundingSphere(new T.Sphere());
+    var d = s.radius / Math.sin((v.camera.fov * Math.PI / 180) / 2) * (scale || 1);
+    v.camera.position.set(s.center.x + d * 0.75, s.center.y + d * 0.4, s.center.z + d * 0.55);
+    v.camera.near = d / 100; v.camera.far = d * 12; v.camera.updateProjectionMatrix();
+    v.controls.target.copy(s.center); v.controls.update();
+  }
+  zoom(f) {
+    var v = this._lab; if (!v) return;
+    var off = v.camera.position.clone().sub(v.controls.target).multiplyScalar(f);
+    var len = off.length(); if (len < v.entry.radius * 1.2 || len > v.entry.radius * 8) return;
+    v.camera.position.copy(v.controls.target).add(off); v.controls.update();
+  }
+  componentDidUpdate() { this.applyLook(); }
+  renderVals() {
+    var self = this, s = this.st(), st = this.state || {};
+    var def = DL_MODELS[s.model].cats, counts = st.counts || {};
+    var vh = this._vh || 800;
+    var on = { background: '#0A192F', color: '#FFFFFF', border: '0' };
+    var off = { background: 'transparent', color: '#0A192F', border: '0' };
+    if (!this._setLab) this._setLab = function (el) { self._labEl = el; if (el) self.initLab(el); };
+    if (!this._setHero) this._setHero = function (el) { self._heroEl = el; if (el) self.initHero(el); };
+    var hex = function (n) { return '#' + ('000000' + n.toString(16)).slice(-6); };
+    var dot = function (i) { return { width: s.step === i ? '28px' : '8px', height: '8px', borderRadius: '999px', background: s.step === i ? '#0A192F' : '#B9C2D0', transition: 'width .3s ease-out' }; };
+    var legend = Object.keys(def).filter(function (k) { return counts[k]; }).map(function (k) {
+      var active = s.cat === k;
+      return {
+        name: def[k][0], count: counts[k], pressed: active ? 'true' : 'false',
+        swatch: { width: '14px', height: '14px', borderRadius: '4px', background: hex(def[k][2]), border: '1px solid #0A192F30', flex: '0 0 14px' },
+        style: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', minHeight: '44px', padding: '8px 16px', borderRadius: '14px', cursor: 'pointer', font: '500 16px Inter, sans-serif', color: '#0A192F', background: active ? '#DDFAFE' : '#F5F7FA', border: active ? '2px solid #00B8D4' : '2px solid transparent' },
+        pick: function () { self._sel = null; self.setState({ cat: active ? null : k, selCat: active ? null : k }); }
+      };
+    });
+    var selCat = st.selCat && def[st.selCat] ? st.selCat : null;
+    var model = function (m) { return function () { self._sel = null; self.setState({ model: m, cat: null, selCat: null, counts: {} }); self.loadLab(m); }; };
+    return {
+      setHero: this._setHero, setViewer: this._setLab, noGL: !!st.noGL,
+      heroOuter: { position: 'relative', background: '#F5F7FA', height: Math.round(vh * 2.4) + 'px' },
+      heroSticky: { position: 'sticky', top: '61px', height: (vh - 61) + 'px', overflow: 'hidden', display: 'flex', flexDirection: 'column' },
+      step0: s.step === 0, step1: s.step === 1, step2: s.step === 2, step3: s.step === 3,
+      dot0: dot(0), dot1: dot(1), dot2: dot(2), dot3: dot(3),
+      loading: st.loading !== false,
+      rovStyle: s.model === 'rov' ? on : off, motorStyle: s.model === 'motor' ? on : off,
+      rovPressed: s.model === 'rov' ? 'true' : 'false', motorPressed: s.model === 'motor' ? 'true' : 'false',
+      showRov: model('rov'), showMotor: model('motor'),
+      hoverLabel: st.hoverCat && def[st.hoverCat] ? def[st.hoverCat][0] : 'Survolez une pièce, cliquez pour la sélectionner',
+      selTitle: selCat ? def[selCat][0] : 'Aucune',
+      selText: selCat ? def[selCat][1] : 'Cliquez sur une pièce du modèle ou sur un composant de la liste.',
+      legend: legend,
+      explode: s.explode,
+      setExplode: function (e) { self.setState({ explode: +e.target.value }); },
+      spinLabel: s.spin ? 'Arrêter la rotation' : 'Rotation auto',
+      toggleSpin: function () { var n = !s.spin; self.setState({ spin: n }); if (self._lab) self._lab.controls.autoRotate = n; },
+      xrayLabel: s.xray ? 'Vue normale' : 'Vue rayons X',
+      toggleXray: function () { self.setState({ xray: !s.xray }); },
+      zoomIn: function () { self.zoom(0.8); },
+      zoomOut: function () { self.zoom(1.25); },
+      resetView: function () { self._sel = null; self.setState({ cat: null, selCat: null, explode: 0 }); self.fit(); },
+      sent: !!st.sent,
+      send: function (e) { if (e && e.preventDefault) e.preventDefault(); var f = e && e.target, g = function (n) { var x = f && f.elements && f.elements[n]; return x ? x.value : ''; }; var body = 'Nom : ' + g('nom') + '\nE-mail : ' + g('email') + '\nProfil : ' + g('profil') + '\n\n' + g('message'); try { window.open('mailto:bassamesassi@gmail.com?subject=' + encodeURIComponent('DeepLook – ' + g('profil')) + '&body=' + encodeURIComponent(body), '_blank'); } catch (err) {} self.setState({ sent: true }); }
+    };
+  }
+}
+
+
+Component.prototype.st = Component.prototype.st || function(){return this.state||{};};
+(function(){
+  var c = new Component(); c.state = c.state || {}; var base = c.st ? c.st.bind(c) : null;
+  c.forceUpdate = function(){};
+  c.setState = function(p){ Object.assign(c.state, p); apply(); };
+  function apply(){
+    var s = base ? base() : c.state;
+    var st = s.step || 0;
+    document.querySelectorAll('[data-step]').forEach(function(e){ e.hidden = +e.dataset.step !== st; });
+    document.querySelectorAll('.dl-dot').forEach(function(e){ var on = +e.dataset.dot === st; e.style.cssText = 'display:inline-block;height:8px;border-radius:999px;transition:width .3s ease-out;width:'+(on?'28px':'8px')+';background:'+(on?'#0A192F':'#B9C2D0'); });
+    var ng = document.getElementById('dlNoGL'); if (ng) ng.hidden = !c.state.noGL;
+    var sn = document.getElementById('dlSent'); if (sn) sn.hidden = !c.state.sent;
+  }
+  apply();
+  var v = c.renderVals();
+  var el = document.getElementById('dlHeroViewer'); if (el) v.setHero(el);
+  var f = document.getElementById('dlForm'); if (f) f.addEventListener('submit', function(e){ c.renderVals().send(e); });
+})();
+
 </script>
 </body>
 </html>
