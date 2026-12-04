@@ -156,6 +156,18 @@ html{scroll-padding-top:72px}
 </div>
 </section>
 
+<section id="v2" aria-labelledby="v2t" style="background:#fff">
+<div style="max-width:1120px;margin:0 auto;padding:120px 28px">
+<h2 id="v2t" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:14em">DeepLook V2 : plus légère, plus abordable.</h2>
+<p style="margin:0 0 24px;font-size:19px;color:#3C4A63;max-width:34em">Notre deuxième génération réunit tout le ROV dans une coque hydrodynamique d'un seul bloc. Moins de pièces, moins de matière et un assemblage plus rapide : un drone plus léger et moins cher à produire, pensé pour les petites exploitations aquacoles.</p>
+<ul style="list-style:none;margin:0 0 48px;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="padding:8px 14px;border-radius:999px;background:#DDFAFE;border:1px solid #7FE9F5;font-size:14px;font-weight:600;color:#0A192F">En développement</li><li style="padding:8px 14px;border-radius:999px;background:#F5F7FA;border:1px solid #E4E8EF;font-size:14px;font-weight:600;color:#0A192F">Coque monobloc</li><li style="padding:8px 14px;border-radius:999px;background:#F5F7FA;border:1px solid #E4E8EF;font-size:14px;font-weight:600;color:#0A192F">3 propulseurs T200</li><li style="padding:8px 14px;border-radius:999px;background:#F5F7FA;border:1px solid #E4E8EF;font-size:14px;font-weight:600;color:#0A192F">Caméra frontale</li><li style="padding:8px 14px;border-radius:999px;background:#F5F7FA;border:1px solid #E4E8EF;font-size:14px;font-weight:600;color:#0A192F">Validée en simulation CFD</li></ul>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+<figure style="margin:0"><div style="background:#F5F7FA;border-radius:24px;overflow:hidden;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center"><img src="img/v2_iso.jpg" alt="Rendu SolidWorks de DeepLook V2 avec sa coque transparente, ses propulseurs et sa caméra" loading="lazy" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></div><figcaption style="margin-top:12px;font-size:15px;color:#4A5875">Vue d'ensemble, coque transparente.</figcaption></figure>
+<figure style="margin:0"><div style="background:#F5F7FA;border-radius:24px;overflow:hidden;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center"><img src="img/v2_top.jpg" alt="Vue de dessus de DeepLook V2 : coque en forme de T avec un propulseur vertical" loading="lazy" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></div><figcaption style="margin-top:12px;font-size:15px;color:#4A5875">Vue de dessus : la forme en T.</figcaption></figure>
+<figure style="margin:0"><div style="background:#F5F7FA;border-radius:24px;overflow:hidden;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center"><img src="img/v2_cfd.jpg" alt="Simulation CFD des lignes d'écoulement autour de la coque de DeepLook V2" loading="lazy" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></div><figcaption style="margin-top:12px;font-size:15px;color:#4A5875">Simulation CFD de l'écoulement autour de la coque.</figcaption></figure>
+</div>
+</div>
+</section>
 <section id="clients" aria-labelledby="cl" style="background:#F5F7FA">
 <div style="max-width:1120px;margin:0 auto;padding:120px 28px">
 <h2 id="cl" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:15em">Un marché européen en croissance.</h2>
@@ -279,64 +291,60 @@ html{scroll-padding-top:72px}
 <script>
 
 function dlProcROV(T) {
-  var root = new T.Group(), n = 0;
+  var root = new T.Group(), n = 0, H = Math.PI / 2;
   function add(cat, geo, x, y, z, rx, ry, rz, parent) {
     var m = new T.Mesh(geo, new T.MeshStandardMaterial()); m.name = cat + '__' + (n++);
     m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, ry || 0, rz || 0);
     (parent || root).add(m); return m;
   }
-  var H = Math.PI / 2;
-  // capsule: clear tube along X (Ø110 x 400)
-  add('capsule', new T.CylinderGeometry(55, 55, 400, 48, 1, true), 0, 0, 0, 0, 0, H);
-  // aluminium end caps with grooves
-  [-1, 1].forEach(function (s) {
-    add('couvercle', new T.CylinderGeometry(58, 58, 22, 48), s * 211, 0, 0, 0, 0, H);
-    add('rail', new T.CylinderGeometry(52, 52, 8, 48), s * 226, 0, 0, 0, 0, H);
-    add('couvercle', new T.CylinderGeometry(58, 58, 6, 48), s * 238, 0, 0, 0, 0, H);
+  // hexagonal plexiglass plates, 400 x 364 mm, top and bottom
+  var hx = new T.Shape(), P = [[-200, 0], [-110, -182], [110, -182], [200, 0], [110, 182], [-110, 182]];
+  hx.moveTo(P[0][0], P[0][1]); P.slice(1).forEach(function (p) { hx.lineTo(p[0], p[1]); }); hx.lineTo(P[0][0], P[0][1]);
+  [[-160, -100], [100, 120]].forEach(function (c) { var h = new T.Path(); h.absarc(c[0] * 0.5, c[1], 52, 0, Math.PI * 2, true); hx.holes.push(h); });
+  var plateG = new T.ExtrudeGeometry(hx, { depth: 5, bevelEnabled: false, curveSegments: 32 });
+  add('plexi', plateG, 0, 82, 0, H, 0, 0);
+  add('plexi', plateG, 0, -78, 0, H, 0, 0);
+  var edgeG = new T.EdgesGeometry(plateG), edgeM = new T.LineBasicMaterial({ color: 0x7D8A9C });
+  [82, -78].forEach(function (y) { var l = new T.LineSegments(edgeG, edgeM); l.position.y = y; l.rotation.x = H; root.add(l); });
+  // standoffs between the plates
+  var postG = new T.CylinderGeometry(6, 6, 160, 12), capG = new T.CylinderGeometry(9, 9, 6, 16);
+  [[-180, -30], [-180, 30], [-100, -165], [0, -170], [100, -165], [180, -30], [180, 30], [100, 165], [0, 170], [-100, 165]].forEach(function (p) {
+    add('rail', postG, p[0], 2, p[1]); add('rail', capG, p[0], 85, p[1]);
   });
-  // camera dome + lens at the front
-  var dome = add('plexi', new T.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, H), 241, 0, 0, 0, 0, -H);
-  add('lentille', new T.CylinderGeometry(12, 14, 10, 24), 246, 0, 0, 0, 0, H);
-  // electronics inside the tube
-  add('pcb', new T.BoxGeometry(120, 3, 70), -90, -8, 0);
-  add('pcb2', new T.BoxGeometry(80, 3, 55), 40, -8, 0);
-  add('batterie', new T.BoxGeometry(110, 34, 52), 130, -28, 0);
-  add('pcb', new T.BoxGeometry(30, 14, 22), -110, 2, 10);
-  add('pcb2', new T.BoxGeometry(26, 10, 18), 30, 1, -14);
-  var wire = function (cat, pts) { add(cat, new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); })), 24, 2.2, 6)); };
-  wire('fil', [[-150, 5, -20], [-90, 30, 10], [-20, 25, -25], [60, 20, 15], [140, 5, -10]]);
-  wire('fil2', [[-140, 0, 25], [-60, 28, 30], [20, 32, 5], [90, 20, 28], [150, -5, 20]]);
-  wire('fil', [[-60, 10, -30], [0, 38, -10], [70, 30, -32]]);
-  // tether
-  // plexiglass chassis plate under the tube
-  var plate = new T.Shape(); plate.moveTo(-230, -80); plate.lineTo(230, -80); plate.lineTo(250, -40); plate.lineTo(250, 40); plate.lineTo(230, 80); plate.lineTo(-230, 80); plate.lineTo(-250, 40); plate.lineTo(-250, -40); plate.lineTo(-230, -80);
-  add('plexi', new T.ExtrudeGeometry(plate, { depth: 6, bevelEnabled: false }), 0, -64, 0, H, 0, 0);
-  // saddles holding the tube
-  [-120, 120].forEach(function (x) { add('rail', new T.BoxGeometry(18, 14, 110), x, -57, 0); });
-  // thruster factory
-  var nozzle = [[38, -32], [44, -32], [47, -20], [47, 22], [42, 32], [38, 32], [38, -32]].map(function (p) { return new T.Vector2(p[0], p[1]); });
-  var shroudG = new T.LatheGeometry(nozzle, 40), ringG = new T.TorusGeometry(46, 2.2, 8, 40);
-  var bodyG = new T.CylinderGeometry(13, 13, 36, 20), noseG = new T.ConeGeometry(13, 26, 20), bladeG = new T.BoxGeometry(30, 2, 12);
-  function thruster(x, y, z, rx, ry, rz) {
+  // capsule along X: translucent tube, aluminium rings, battery cells inside
+  add('capsule', new T.CylinderGeometry(55, 55, 400, 48, 1, true), 0, 0, 0, 0, 0, H);
+  [-1, 1].forEach(function (s) {
+    add('couvercle', new T.CylinderGeometry(60, 60, 20, 48, 1, true), s * 205, 0, 0, 0, 0, H);
+    add('couvercle', new T.RingGeometry(38, 60, 48), s * 215, 0, 0, 0, s * H, 0);
+    add('lentille', new T.CircleGeometry(38, 40), s * 214, 0, 0, 0, s * H, 0);
+  });
+  var cell = new T.CylinderGeometry(9, 9, 65, 16);
+  for (var i = 0; i < 4; i++) for (var j = 0; j < 3; j++) add('batterie', cell, -60 + i * 21, -22 + j * 20 - (j === 2 ? 6 : 0), j === 1 ? 10 : -10, 0, 0, H);
+  add('pcb', new T.BoxGeometry(110, 3, 70), 80, -8, 0);
+  add('pcb2', new T.BoxGeometry(40, 10, 30), 70, 2, 12);
+  add('fil', new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-20, 0, -30), new T.Vector3(30, 30, -10), new T.Vector3(90, 20, 25), new T.Vector3(150, 0, 10)]), 20, 2.2, 6));
+  add('fil2', new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-30, 10, 30), new T.Vector3(20, 35, 25), new T.Vector3(110, 25, -25), new T.Vector3(160, 5, -20)]), 20, 2.2, 6));
+  // grey translucent motor supports holding the capsule
+  [-120, 120].forEach(function (x) { add('support', new T.BoxGeometry(24, 20, 330), x, -64, 0); });
+  // thrusters
+  var nozzle = [[42, -45], [52, -45], [55, -30], [55, 30], [50, 45], [42, 45], [42, -45]].map(function (p) { return new T.Vector2(p[0], p[1]); });
+  var shroudG = new T.LatheGeometry(nozzle, 40), domeG = new T.SphereGeometry(20, 24, 16), bodyG = new T.CylinderGeometry(15, 15, 30, 20);
+  var bladeG = new T.BoxGeometry(34, 2.5, 14), armG = new T.BoxGeometry(28, 4, 4), ringG = new T.TorusGeometry(44, 1.8, 8, 40);
+  function thruster(x, y, z, rx, ry, rz, short) {
     var g = new T.Group(); g.position.set(x, y, z); g.rotation.set(rx, ry, rz); root.add(g);
-    add('tuyere', shroudG, 0, 0, 0, 0, 0, 0, g);
-    add('accent', ringG, 0, 30, 0, H, 0, 0, g);
-    add('moteur', bodyG, 0, -8, 0, 0, 0, 0, g);
-    add('moteur', noseG, 0, -38, 0, Math.PI, 0, 0, g);
-    for (var i = 0; i < 3; i++) add('helice', bladeG, Math.cos(i * 2.094) * 18, 14, Math.sin(i * 2.094) * 18, 0.5, -i * 2.094, 0, g);
-    for (var j = 0; j < 3; j++) add('rail', new T.BoxGeometry(26, 3, 3), Math.cos(j * 2.094 + 1) * 25, -8, Math.sin(j * 2.094 + 1) * 25, 0, -(j * 2.094 + 1), 0, g);
+    add('tuyere', short ? new T.LatheGeometry(nozzle.map(function (v) { return new T.Vector2(v.x, v.y * 0.45); }), 40) : shroudG, 0, 0, 0, 0, 0, 0, g);
+    add('accent', ringG, 0, short ? 20 : 44, 0, H, 0, 0, g);
+    add('moteur', domeG, 0, 6, 0, 0, 0, 0, g);
+    add('moteur', bodyG, 0, -12, 0, 0, 0, 0, g);
+    for (var i = 0; i < 4; i++) add('helice', bladeG, Math.cos(i * H) * 26, -2, Math.sin(i * H) * 26, 0.45, -i * H, 0, g);
+    for (var j = 0; j < 4; j++) add('moteur', armG, Math.cos(j * H + 0.78) * 30, 10, Math.sin(j * H + 0.78) * 30, 0, -(j * H + 0.78), 0, g);
     return g;
   }
-  // 4 vectored horizontal thrusters at the corners (axis in the XZ plane, 45°)
-  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) {
-    thruster(c[0] * 200, -30, c[1] * 135, 0, c[0] * c[1] * Math.PI / 4, H);
-    add('plexi', new T.BoxGeometry(60, 6, 40), c[0] * 205, -61, c[1] * 100);
-  });
-  // 2 vertical thrusters on the sides
-  [1, -1].forEach(function (s) {
-    thruster(0, -40, s * 150, 0, 0, 0);
-    add('plexi', new T.BoxGeometry(70, 6, 50), 0, -61, s * 110);
-  });
+  // 4 horizontal thrusters at the corners, sticking out of the plates
+  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) { thruster(c[0] * 150, -20, c[1] * 205, H, 0, 0); });
+  // 2 vertical thrusters through the top plate
+  thruster(-80, 70, -100, 0, 0, 0, true);
+  thruster(50, 70, 120, 0, 0, 0, true);
   return root;
 }
 var DL_MODELS = {
@@ -344,11 +352,11 @@ var DL_MODELS = {
     proc: dlProcROV, rotX: 0,
     cats: {
       plexi: ['Support de châssis', 'Plaques en plexiglass découpées au laser, 400 × 364 × 5 mm.', 0xCFF4FA],
-      capsule: ['Capsule étanche', 'Tube transparent Ø 110 × 400 mm qui protège toute l’électronique.', 0xD8F6FC],
-      lentille: ['Caméra', '', 0x0A192F],
+      capsule: ['Capsule étanche', 'Tube Ø 110 × 400 mm qui protège toute l’électronique.', 0xC9D3DC],
+      lentille: ['Caméra', '', 0x3A4250],
       pcb: ['Électronique', '', 0x1F8A4C],
       pcb2: ['Électronique', '', 0x1F5FBF],
-      batterie: ['Batterie', '', 0xF2B705],
+      batterie: ['Batterie', '', 0x8FD18A],
       fil: ['Câblage', '', 0xE8412C],
       fil2: ['Câblage', '', 0xF08A24],
       cable: ['Câble', '', 0xF4F6F8],
@@ -356,7 +364,7 @@ var DL_MODELS = {
       couvercle: ['Couvercles avant et arrière', 'Aluminium usiné Ø 110 mm avec gorges pour joints toriques.', 0xD3D8DD],
       moteur: ['Moteurs brushless', 'Six propulseurs pilotés par ESC : 4 horizontaux vectorisés, 2 verticaux.', 0x2B2F34],
       helice: ['Hélices et tuyères', 'Pièces imprimées en PLA, conçues et validées en simulation CFD.', 0x00B8D4],
-      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x10161F],
+      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x24282E],
       rail: ['Rails de fixation', 'Relient la capsule aux plaques du châssis.', 0xC2C8CE],
       support: ['Supports', 'Pièces de fixation.', 0x9AA3AB]
     }
