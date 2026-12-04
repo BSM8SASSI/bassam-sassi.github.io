@@ -35,7 +35,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em}
 .dl-seg label{min-height:40px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font:600 15px Inter,sans-serif;color:#3C4A63;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
 #dlv1:checked~.dl-seg .dl-l1,#dlv2:checked~.dl-seg .dl-l2{background:#0A192F;color:#fff}
 #dlv1:focus-visible~.dl-seg .dl-l1,#dlv2:focus-visible~.dl-seg .dl-l2{outline:3px solid #00B8D4;outline-offset:2px}
-.dl-s1,.dl-s2{transition:opacity .25s ease-out}
+.dl-s1,.dl-s2{transition:opacity .45s ease-out,visibility .45s}
 #dlv1:checked~* .dl-s2,#dlv2:checked~* .dl-s1{opacity:0;visibility:hidden}
 #dlv1:checked~* .dl-s1,#dlv2:checked~* .dl-s2{opacity:1;visibility:visible}
 html{scroll-padding-top:72px}
@@ -337,6 +337,17 @@ function dlProcROV(T) {
   thruster(50, 70, 120, 0, 0, 0, true);
   return root;
 }
+function dlAutoSwap() {
+  if (window.__dlSwap) return; window.__dlSwap = true;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var paused = false;
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('.dl-seg')) paused = true; });
+  setInterval(function () {
+    if (paused || document.hidden) return;
+    var a = document.getElementById('dlv1'), b = document.getElementById('dlv2'); if (!a || !b) return;
+    if (a.checked) b.checked = true; else a.checked = true;
+  }, 3500);
+}
 var DL_MODELS = {
   rov: {
     proc: dlProcROV, rotX: 0,
@@ -391,6 +402,7 @@ function dlEase(x) { x = dlClamp(x); return x * x * (3 - 2 * x); }
 
 class Component {
   componentDidMount() {
+    dlAutoSwap();
     var self = this;
     this._vh = Math.max(560, Math.min(window.innerHeight || 800, 1000));
     this._onResize = function () { if (DL_MOBILE) return; var h = Math.max(560, Math.min(window.innerHeight || 800, 1000)); if (Math.abs(h - self._vh) > 40) { self._vh = h; self.forceUpdate(); } };
@@ -669,6 +681,7 @@ Component.prototype.st = Component.prototype.st || function(){return this.state|
     var sn = document.getElementById('dlSent'); if (sn) sn.hidden = !c.state.sent;
   }
   apply();
+  if (typeof dlAutoSwap === 'function') dlAutoSwap();
   var v = c.renderVals();
   var el = document.getElementById('dlHeroViewer'); if (el) v.setHero(el);
   var f = document.getElementById('dlForm'); if (f) f.addEventListener('submit', function(e){ c.renderVals().send(e); });
