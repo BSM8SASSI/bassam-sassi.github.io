@@ -56,7 +56,7 @@ html{scroll-padding-top:72px}
 </header>
 
 <main id="main">
-<section id="top" aria-label="Présentation du ROV DeepLook" id="dlHeroOuter" style="position:relative;background:#F5F7FA;height:240vh">
+<section id="top" aria-label="Présentation du ROV DeepLook" id="dlHeroOuter" style="position:relative;background:#F5F7FA;height:200vh">
 <div id="dlHeroSticky" style="position:sticky;top:61px;height:calc(100vh - 61px);overflow:hidden;display:flex;flex-direction:column">
 <div class="dl-hero-cap" style="flex:0 0 auto;height:360px;box-sizing:border-box;padding:40px 28px 0;text-align:center">
 <div data-step="0">
@@ -282,7 +282,7 @@ html{scroll-padding-top:72px}
 
 var DL_MODELS = {
   rov: {
-    url: 'models/rov.glb', urlMobile: 'models/rov_mobile.glb', rotX: -Math.PI / 2,
+    url: 'models/rov.glb', rotX: -Math.PI / 2,
     cats: {
       plexi: ['Support de châssis', 'Plaques en plexiglass découpées au laser, 400 × 364 × 5 mm.', 0xEEF3F6],
       capsule: ['Capsule étanche', 'Corps en PVC Ø 110 × 400 mm qui protège toute l’électronique.', 0x16191C],
@@ -295,7 +295,7 @@ var DL_MODELS = {
     }
   },
   motor: {
-    url: 'models/motor.glb', rotX: 0,
+    url: '', rotX: 0,
     cats: {
       chassis: ['Structure', 'Ossature qui porte la capsule et les propulseurs.', 0xEEF3F6],
       plaque: ['Plats de support intérieur', 'Plexiglass 5 mm qui maintient l’électronique dans la capsule.', 0xF2F5F7],
@@ -348,7 +348,7 @@ class Component {
     var renderer;
     try { renderer = new T.WebGLRenderer({ antialias: !DL_MOBILE, alpha: false, powerPreference: 'low-power' }); } catch (e) { return null; }
     if (!renderer.getContext()) return null;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DL_MOBILE ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DL_MOBILE ? 1.25 : 1.5));
     renderer.setSize(w, h);
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -362,7 +362,7 @@ class Component {
     scene.add(new T.HemisphereLight(0xffffff, 0xC9D1DD, 0.6));
     var camera = new T.PerspectiveCamera(32, w / h, 1, 20000);
     var v = { T: T, el: el, renderer: renderer, scene: scene, camera: camera, current: null, entry: null, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
-    v.ro = new ResizeObserver(function () { var W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; renderer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix(); });
+    v.ro = new ResizeObserver(function () { var W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; renderer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix(); v.dirty = true; });
     v.ro.observe(el);
     return v;
   }
@@ -376,7 +376,7 @@ class Component {
     Object.keys(def.cats).forEach(function (k) {
       var glass = k === 'plexi' || k === 'plaque';
       var metal = k === 'couvercle' || k === 'rail' || k === 'moteur';
-      mats[k] = new (DL_MOBILE ? T.MeshStandardMaterial : T.MeshPhysicalMaterial)({ color: def.cats[k][2], metalness: metal ? 0.9 : 0.05, roughness: glass ? 0.12 : (metal ? 0.3 : 0.6), clearcoat: glass ? 1 : 0.1, transparent: glass, opacity: glass ? 0.55 : 1, depthWrite: !glass, side: T.DoubleSide });
+      mats[k] = new T.MeshStandardMaterial({ color: def.cats[k][2], metalness: metal ? 0.9 : 0.05, roughness: glass ? 0.12 : (metal ? 0.3 : 0.6), transparent: glass, opacity: glass ? 0.55 : 1, depthWrite: !glass, side: T.DoubleSide });
     });
     root.traverse(function (o) {
       if (!o.isMesh) return;
@@ -410,10 +410,10 @@ class Component {
       if (!self._hero) return;
       v.entry = self.buildEntry(v, 'rov', src);
       v.scene.add(v.entry.group);
-      floor.position.y = -v.entry.halfH - 1; floor.scale.set(v.entry.radius * 2.6, v.entry.radius * 1.9, 1);
+      v.dirty = true; floor.position.y = -v.entry.halfH - 1; floor.scale.set(v.entry.radius * 2.6, v.entry.radius * 1.9, 1);
     }, function () { self.setState({ noGL: true }); });
     var section = el.closest('section');
-    var t0 = performance.now(), lastStep = -1;
+    var lastStep = -1, lastP = -1, lastW = 0, lastH = 0;
     var loop = function () {
       v.raf = requestAnimationFrame(loop);
       var r = section.getBoundingClientRect(), vh = window.innerHeight || 800;
@@ -422,10 +422,12 @@ class Component {
       var p = span > vh * 0.3 ? dlClamp(-r.top / span) : 0;
       var step = p < 0.22 ? 0 : p < 0.5 ? 1 : p < 0.78 ? 2 : 3;
       if (step !== lastStep) { lastStep = step; self.setState({ step: step }); }
+      var W = el.clientWidth, H = el.clientHeight;
+      if (Math.abs(p - lastP) < 0.0005 && W === lastW && H === lastH && !v.dirty) return;
+      if (v.entry) { lastP = p; lastW = W; lastH = H; v.dirty = false; }
       if (v.entry) {
-        var R = v.entry.radius, t = (performance.now() - t0) / 1000;
-        var idle = v.calm ? 0 : Math.sin(t * 0.5) * 0.08;
-        v.entry.group.rotation.y = -0.6 + p * Math.PI * 1.6 + idle;
+        var R = v.entry.radius;
+        v.entry.group.rotation.y = -0.6 + p * Math.PI * 1.6;
         v.entry.group.position.y = 0;
         var vf = v.camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * v.camera.aspect);
         var d = R / Math.sin(Math.min(vf, hf) / 2) * 1.02;
@@ -547,7 +549,7 @@ class Component {
     var model = function (m) { return function () { self._sel = null; self.setState({ model: m, cat: null, selCat: null, counts: {} }); self.loadLab(m); }; };
     return {
       setHero: this._setHero, setViewer: this._setLab, noGL: !!st.noGL,
-      heroOuter: { position: 'relative', background: '#F5F7FA', height: Math.round(vh * 2.4) + 'px' },
+      heroOuter: { position: 'relative', background: '#F5F7FA', height: Math.round(vh * 2) + 'px' },
       heroSticky: { position: 'sticky', top: '61px', height: (vh - 61) + 'px', overflow: 'hidden', display: 'flex', flexDirection: 'column' },
       step0: s.step === 0, step1: s.step === 1, step2: s.step === 2, step3: s.step === 3,
       dot0: dot(0), dot1: dot(1), dot2: dot(2), dot3: dot(3),
