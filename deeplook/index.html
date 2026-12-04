@@ -25,11 +25,12 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em}
 .dl-cta.cyan{background:#00E5FF;color:#0A192F}.dl-cta.cyan:hover{background:#6BF0FF;color:#0A192F}
 .dl-link{color:#0A192F;font-weight:600;text-decoration:none;border-bottom:2px solid #00E5FF}
 .dl-skip{position:absolute;left:-9999px;top:8px}.dl-skip:focus{left:8px;z-index:9;background:#0A192F;color:#fff;padding:10px 16px}
-.dl-viewer canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.dl-viewer canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+@media (max-width:900px){.dl-hero-sticky{flex-direction:column!important;background:radial-gradient(70% 40% at 50% 72%, #D3F9FF 0%, #E9F6FA 55%, #F5F7FA 85%)!important}.dl-hero-cap{flex:0 0 auto!important;max-width:none!important;padding:24px 22px 0!important;text-align:center!important}.dl-hero-cap ul,.dl-ctas{justify-content:center}.dl-hero-cap p{margin-left:auto!important;margin-right:auto!important}}
 @keyframes dlRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .dl-rise{animation:dlRise .9s cubic-bezier(.2,.7,.2,1) both .15s}
 @media (prefers-reduced-motion:reduce){.dl-rise{animation:none}}
-@media (max-width:700px){.dl-h1{font-size:56px!important}.dl-h2{font-size:36px!important}.dl-tag{font-size:20px!important}.dl-hero-cap{height:auto!important;padding-top:24px!important;padding-bottom:12px!important}section:not(#top)>div{padding-top:72px!important;padding-bottom:72px!important}}
+@media (max-width:700px){.dl-h1{font-size:56px!important}.dl-h2{font-size:36px!important}.dl-tag{font-size:20px!important}section:not(#top)>div{padding-top:72px!important;padding-bottom:72px!important}}
 html{scroll-padding-top:72px}
 @media (max-width:700px){nav[aria-label="Navigation principale"] a[style*="#3C4A63"]{display:none!important}}
 .dl-num{font-variant-numeric:tabular-nums}
@@ -57,30 +58,27 @@ html{scroll-padding-top:72px}
 
 <main id="main">
 <section id="top" aria-label="Présentation du ROV DeepLook" id="dlHeroOuter" style="position:relative;background:#F5F7FA;height:200vh">
-<div id="dlHeroSticky" style="position:sticky;top:61px;height:calc(100vh - 61px);overflow:hidden;display:flex;flex-direction:column">
-<div class="dl-hero-cap" style="flex:0 0 auto;height:360px;box-sizing:border-box;padding:40px 28px 0;text-align:center">
+<div class="dl-hero-sticky" id="dlHeroSticky" style="position:sticky;top:61px;height:calc(100vh - 61px);overflow:hidden;display:flex;flex-direction:row;background:radial-gradient(42% 60% at 66% 56%, #D3F9FF 0%, #E9F6FA 50%, #F5F7FA 80%)">
+<div class="dl-hero-cap" style="flex:0 0 42%;max-width:600px;box-sizing:border-box;padding:0 0 0 max(28px, calc((100vw - 1120px) / 2));display:flex;flex-direction:column;justify-content:center;text-align:left;position:relative;z-index:2">
 <div data-step="0">
 <div class="dl-rise">
-<h1 class="dl-h1" style="margin:0 0 14px;font-size:96px;line-height:1;font-weight:800">DeepLook</h1>
-<p class="dl-tag" style="margin:0 auto 28px;font-family:Montserrat,sans-serif;font-weight:600;font-size:28px;line-height:1.25;max-width:20em;color:#3C4A63">La précision scientifique au service de l'exploration sous-marine.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+<h1 class="dl-h1" style="margin:0 0 16px;font-size:80px;line-height:1;font-weight:800">DeepLook</h1>
+<p class="dl-tag" style="margin:0 0 28px;font-family:Montserrat,sans-serif;font-weight:600;font-size:28px;line-height:1.25;max-width:20em;color:#3C4A63">La précision scientifique au service de l'exploration sous-marine.</p>
+<div class="dl-ctas" style="display:flex;flex-wrap:wrap;gap:12px">
 <a href="#technologie" class="dl-cta main">Découvrir le ROV</a>
 <a href="#contact" class="dl-cta cyan">Recevoir le dossier investisseur</a>
 </div>
-<p style="margin:18px auto 0;font-size:14px;color:#4A5875">Prototype fonctionnel, piloté en direct devant le jury du Demo Day StarTech Incubator (2026).</p>
+<p style="margin:20px 0 0;font-size:14px;color:#4A5875;max-width:34em">Prototype fonctionnel, piloté en direct devant le jury du Demo Day StarTech Incubator (2026).</p>
 </div>
 </div>
-<div data-step="1" hidden>
-<div class="dl-rise"><h2 class="dl-h2" style="margin:0 0 12px;font-size:56px;line-height:1.08">Une capsule étanche.</h2><p style="margin:0 auto;font-size:20px;color:#3C4A63;max-width:30em">PVC Ø 110 mm et couvercles en aluminium usiné protègent toute l'électronique.</p></div>
+<div data-step="1" hidden><div class="dl-rise"><p style="margin:0 0 12px;font:600 14px Inter,sans-serif;color:#007C8F">1 / 3</p><h2 class="dl-h2" style="margin:0 0 14px;font-size:52px;line-height:1.08">Une capsule étanche.</h2><p style="margin:0 0 22px;font-size:19px;color:#3C4A63;max-width:26em">PVC Ø 110 mm et couvercles en aluminium usiné protègent toute l'électronique.</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">Ø 110 × 400 mm</li><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">Joints toriques</li><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">Aluminium usiné</li></ul></div>
 </div>
-<div data-step="2" hidden>
-<div class="dl-rise"><h2 class="dl-h2" style="margin:0 0 12px;font-size:56px;line-height:1.08">Six propulseurs. Cinq axes.</h2><p style="margin:0 auto;font-size:20px;color:#3C4A63;max-width:30em">Quatre propulseurs vectorisés et deux verticaux pour tenir sa position face au courant.</p></div>
+<div data-step="2" hidden><div class="dl-rise"><p style="margin:0 0 12px;font:600 14px Inter,sans-serif;color:#007C8F">2 / 3</p><h2 class="dl-h2" style="margin:0 0 14px;font-size:52px;line-height:1.08">Six propulseurs. Cinq axes.</h2><p style="margin:0 0 22px;font-size:19px;color:#3C4A63;max-width:26em">Quatre propulseurs vectorisés et deux verticaux pour tenir sa position face au courant.</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">4 vectorisés</li><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">2 verticaux</li><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">Tuyères PLA Ø 88 mm</li></ul></div>
 </div>
-<div data-step="3" hidden>
-<div class="dl-rise"><h2 class="dl-h2" style="margin:0 0 12px;font-size:56px;line-height:1.08">Conçu, simulé, assemblé par nous.</h2><p style="margin:0 auto;font-size:20px;color:#3C4A63;max-width:30em">Plans SolidWorks, simulation CFD et prototype fonctionnel sur banc de test.</p></div>
+<div data-step="3" hidden><div class="dl-rise"><p style="margin:0 0 12px;font:600 14px Inter,sans-serif;color:#007C8F">3 / 3</p><h2 class="dl-h2" style="margin:0 0 14px;font-size:52px;line-height:1.08">Conçu, simulé, assemblé par nous.</h2><p style="margin:0 0 22px;font-size:19px;color:#3C4A63;max-width:26em">Plans SolidWorks, simulation CFD et prototype fonctionnel sur banc de test.</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">SolidWorks CSWP</li><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">Simulation CFD</li><li style="padding:8px 14px;border-radius:999px;background:#FFFFFFCC;border:1px solid #CDEFF5;font-size:14px;font-weight:600;color:#0A192F">Prototype piloté</li></ul></div>
 </div>
 </div>
-<div style="flex:1 1 auto;min-height:260px;position:relative"><div class="dl-viewer" id="dlHeroViewer" role="img" aria-label="Le ROV DeepLook tourne et ses pièces s'écartent au fil du défilement" style="position:absolute;inset:0"></div>
+<div class="dl-stage" style="flex:1 1 auto;min-height:300px;position:relative"><div class="dl-viewer" id="dlHeroViewer" role="img" aria-label="Le ROV DeepLook tourne au fil du défilement et met en avant la capsule puis les propulseurs" style="position:absolute;inset:0"></div>
 <div id="dlNoGL" hidden><img src="img/render.jpg" alt="Rendu du ROV DeepLook" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></div></div>
 <div aria-hidden="true" style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:8px">
 <span class="dl-dot" data-dot="0"></span><span class="dl-dot" data-dot="1"></span><span class="dl-dot" data-dot="2"></span><span class="dl-dot" data-dot="3"></span>
@@ -147,9 +145,9 @@ html{scroll-padding-top:72px}
 <div style="max-width:1120px;margin:0 auto;padding:120px 28px">
 <h2 id="dd" class="dl-h2" style="margin:0 0 16px;font-size:56px;line-height:1.08;max-width:15em">Démontré en public, piloté en direct.</h2>
 <p style="margin:0 0 48px;color:#4A5875;max-width:36em">Au Demo Day de StarTech Incubator, le ROV a été piloté devant le jury, avec la vidéo de sa caméra et ses données en temps réel à l'écran.</p>
-<img src="img/demo_live.jpg" alt="Démonstration en direct du ROV au Demo Day : pilotage à la manette et tableau de bord affiché sur grand écran" style="display:block;width:100%;aspect-ratio:1400/543;object-fit:cover;border-radius:24px;margin-bottom:20px">
+<img src="img/demo_live.jpg" alt="Démonstration en direct du ROV au Demo Day : pilotage à la manette et tableau de bord affiché sur grand écran" style="display:block;width:100%;aspect-ratio:1400/543;object-fit:cover;border-radius:24px;margin-bottom:20px;filter:contrast(1.08) saturate(1.1)">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:center">
-<img src="img/demo_proto.jpg" alt="Le prototype DeepLook exposé sur sa caisse de transport au Demo Day" style="display:block;width:100%;aspect-ratio:1400/750;object-fit:cover;border-radius:24px">
+<img src="img/demo_proto.jpg" alt="Le prototype DeepLook exposé sur sa caisse de transport au Demo Day" style="display:block;width:100%;aspect-ratio:1400/750;object-fit:cover;border-radius:24px;filter:contrast(1.08) saturate(1.1)">
 <div style="padding:8px 8px 8px 16px">
 <p style="margin:0 0 20px;font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;line-height:1.25">Tableau de bord maison : vidéo, attitude, profondeur, température et journal de commandes.</p>
 <p style="margin:0;color:#4A5875;font-size:16px">Demo Day StarTech Incubator, 2026.</p>
@@ -284,12 +282,12 @@ var DL_MODELS = {
   rov: {
     url: 'models/rov.glb', rotX: -Math.PI / 2,
     cats: {
-      plexi: ['Support de châssis', 'Plaques en plexiglass découpées au laser, 400 × 364 × 5 mm.', 0xEEF3F6],
-      capsule: ['Capsule étanche', 'Corps en PVC Ø 110 × 400 mm qui protège toute l’électronique.', 0x16191C],
+      plexi: ['Support de châssis', 'Plaques en plexiglass découpées au laser, 400 × 364 × 5 mm.', 0xCFF4FA],
+      capsule: ['Capsule étanche', 'Corps en PVC Ø 110 × 400 mm qui protège toute l’électronique.', 0x0E2A4A],
       couvercle: ['Couvercles avant et arrière', 'Aluminium usiné Ø 110 mm avec gorges pour joints toriques.', 0xD3D8DD],
       moteur: ['Moteurs brushless', 'Six propulseurs pilotés par ESC : 4 horizontaux vectorisés, 2 verticaux.', 0x2B2F34],
-      helice: ['Hélices et tuyères', 'Pièces imprimées en PLA, conçues et validées en simulation CFD.', 0x141619],
-      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x141619],
+      helice: ['Hélices et tuyères', 'Pièces imprimées en PLA, conçues et validées en simulation CFD.', 0x0A192F],
+      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x00B8D4],
       rail: ['Rails de fixation', 'Relient la capsule aux plaques du châssis.', 0xC2C8CE],
       support: ['Supports', 'Pièces de fixation.', 0x9AA3AB]
     }
@@ -346,7 +344,7 @@ class Component {
     var T = window.THREE;
     var w = el.clientWidth || 800, h = el.clientHeight || 600;
     var renderer;
-    try { renderer = new T.WebGLRenderer({ antialias: !DL_MOBILE, alpha: false, powerPreference: 'low-power' }); } catch (e) { return null; }
+    try { renderer = new T.WebGLRenderer({ antialias: !DL_MOBILE, alpha: true, powerPreference: 'low-power' }); renderer.setClearColor(0x000000, 0); } catch (e) { return null; }
     if (!renderer.getContext()) return null;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DL_MOBILE ? 1.25 : 1.5));
     renderer.setSize(w, h);
@@ -354,11 +352,10 @@ class Component {
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     el.appendChild(renderer.domElement);
     var scene = new T.Scene();
-    scene.background = new T.Color(bg);
     if (!DL_MOBILE) { var pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new T.RoomEnvironment(), 0.04).texture; }
     else { scene.add(new T.AmbientLight(0xffffff, 0.55)); }
     var sun = new T.DirectionalLight(0xffffff, 1.4); sun.position.set(300, 800, 400); scene.add(sun);
-    var rim = new T.DirectionalLight(0x00E5FF, 0.6); rim.position.set(-600, 200, -500); scene.add(rim);
+    var rim = new T.DirectionalLight(0x00E5FF, 1.1); rim.position.set(-600, 200, -500); scene.add(rim);
     scene.add(new T.HemisphereLight(0xffffff, 0xC9D1DD, 0.6));
     var camera = new T.PerspectiveCamera(32, w / h, 1, 20000);
     var v = { T: T, el: el, renderer: renderer, scene: scene, camera: camera, current: null, entry: null, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
@@ -376,7 +373,7 @@ class Component {
     Object.keys(def.cats).forEach(function (k) {
       var glass = k === 'plexi' || k === 'plaque';
       var metal = k === 'couvercle' || k === 'rail' || k === 'moteur';
-      mats[k] = new T.MeshStandardMaterial({ color: def.cats[k][2], metalness: metal ? 0.9 : 0.05, roughness: glass ? 0.12 : (metal ? 0.3 : 0.6), transparent: glass, opacity: glass ? 0.55 : 1, depthWrite: !glass, side: T.DoubleSide });
+      mats[k] = new T.MeshStandardMaterial({ color: def.cats[k][2], metalness: metal ? 0.85 : 0.05, roughness: glass ? 0.1 : (metal ? 0.32 : 0.55), envMapIntensity: metal ? 1 : 0.35, transparent: glass, opacity: glass ? 0.22 : 1, depthWrite: !glass, side: T.DoubleSide });
     });
     root.traverse(function (o) {
       if (!o.isMesh) return;
@@ -410,10 +407,12 @@ class Component {
       if (!self._hero) return;
       v.entry = self.buildEntry(v, 'rov', src);
       v.scene.add(v.entry.group);
-      v.dirty = true; floor.position.y = -v.entry.halfH - 1; floor.scale.set(v.entry.radius * 2.6, v.entry.radius * 1.9, 1);
+      v.dirty = true; floor.position.y = -v.entry.halfH - 1; floor.scale.set(v.entry.radius * 1.7, v.entry.radius * 1.25, 1);
     }, function () { self.setState({ noGL: true }); });
     var section = el.closest('section');
-    var lastStep = -1, lastP = -1, lastW = 0, lastH = 0;
+    var lastStep = -1, lastP = -1, lastW = 0, lastH = 0, glow = {}, tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+    var HL = { 1: ['capsule', 'couvercle'], 2: ['moteur', 'helice', 'tuyere'] };
+    if (!DL_MOBILE && !v.calm) window.addEventListener('pointermove', function (e) { tilt.tx = (e.clientX / window.innerWidth - 0.5) * 0.5; tilt.ty = (e.clientY / window.innerHeight - 0.5) * 0.25; });
     var loop = function () {
       v.raf = requestAnimationFrame(loop);
       var r = section.getBoundingClientRect(), vh = window.innerHeight || 800;
@@ -423,14 +422,25 @@ class Component {
       var step = p < 0.22 ? 0 : p < 0.5 ? 1 : p < 0.78 ? 2 : 3;
       if (step !== lastStep) { lastStep = step; self.setState({ step: step }); }
       var W = el.clientWidth, H = el.clientHeight;
-      if (Math.abs(p - lastP) < 0.0005 && W === lastW && H === lastH && !v.dirty) return;
+      var moving = false;
+      if (v.entry) {
+        var want = HL[step] || [];
+        v.entry.meshes.forEach(function (m) {
+          var k = m.userData.cat, tg = want.indexOf(k) >= 0 ? 0.4 : 0, cur = glow[k] || 0;
+          if (Math.abs(tg - cur) > 0.004) { cur += (tg - cur) * 0.12; moving = true; } else cur = tg;
+          glow[k] = cur; m.material.emissive.setHex(0x00B8D4); m.material.emissiveIntensity = cur;
+        });
+        var ox = tilt.x, oy = tilt.y; tilt.x += (tilt.tx - tilt.x) * 0.08; tilt.y += (tilt.ty - tilt.y) * 0.08;
+        if (Math.abs(tilt.x - ox) + Math.abs(tilt.y - oy) > 0.0004) moving = true;
+      }
+      if (!moving && Math.abs(p - lastP) < 0.0005 && W === lastW && H === lastH && !v.dirty) return;
       if (v.entry) { lastP = p; lastW = W; lastH = H; v.dirty = false; }
       if (v.entry) {
         var R = v.entry.radius;
-        v.entry.group.rotation.y = -0.6 + p * Math.PI * 1.6;
+        v.entry.group.rotation.y = -0.6 + p * Math.PI * 1.6 + tilt.x; v.entry.group.rotation.x = tilt.y;
         v.entry.group.position.y = 0;
         var vf = v.camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * v.camera.aspect);
-        var d = R / Math.sin(Math.min(vf, hf) / 2) * 1.02;
+        var d = R / Math.sin(Math.min(vf, hf) / 2) * 0.86;
         v.camera.position.set(0, d * (0.38 - 0.2 * p), d);
         v.camera.lookAt(0, 0, 0);
       }
@@ -550,7 +560,7 @@ class Component {
     return {
       setHero: this._setHero, setViewer: this._setLab, noGL: !!st.noGL,
       heroOuter: { position: 'relative', background: '#F5F7FA', height: Math.round(vh * 2) + 'px' },
-      heroSticky: { position: 'sticky', top: '61px', height: (vh - 61) + 'px', overflow: 'hidden', display: 'flex', flexDirection: 'column' },
+      heroSticky: { position: 'sticky', top: '61px', height: (vh - 61) + 'px', overflow: 'hidden', display: 'flex', flexDirection: 'row', alignItems: 'stretch', background: 'radial-gradient(42% 60% at 66% 56%, #D3F9FF 0%, #E9F6FA 50%, #F5F7FA 80%)' },
       step0: s.step === 0, step1: s.step === 1, step2: s.step === 2, step3: s.step === 3,
       dot0: dot(0), dot1: dot(1), dot2: dot(2), dot3: dot(3),
       loading: st.loading !== false,
