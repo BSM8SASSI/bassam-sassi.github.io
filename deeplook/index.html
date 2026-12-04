@@ -31,10 +31,13 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em}
 .dl-rise{animation:dlRise .9s cubic-bezier(.2,.7,.2,1) both .15s}
 @media (prefers-reduced-motion:reduce){.dl-rise{animation:none}}
 @media (max-width:700px){.dl-hero-row{padding:40px 22px 56px!important;text-align:center}.dl-hero-row .dl-ctas{justify-content:center}.dl-hero-row p{margin-left:auto!important;margin-right:auto!important}.dl-h1{font-size:56px!important}.dl-h2{font-size:36px!important}.dl-tag{font-size:20px!important}section:not(#top)>div{padding-top:72px!important;padding-bottom:72px!important}}
-@keyframes dlS1{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
-@keyframes dlS2{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-.dl-s1{animation:dlS1 10s ease-in-out infinite}.dl-s2{animation:dlS2 10s ease-in-out infinite;opacity:0}
-@media (prefers-reduced-motion:reduce){.dl-s1,.dl-s2{animation-duration:20s}}
+.dl-vr{position:absolute;opacity:0;pointer-events:none}
+.dl-seg label{min-height:40px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font:600 15px Inter,sans-serif;color:#3C4A63;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+#dlv1:checked~.dl-seg .dl-l1,#dlv2:checked~.dl-seg .dl-l2{background:#0A192F;color:#fff}
+#dlv1:focus-visible~.dl-seg .dl-l1,#dlv2:focus-visible~.dl-seg .dl-l2{outline:3px solid #00B8D4;outline-offset:2px}
+.dl-s1,.dl-s2{transition:opacity .25s ease-out}
+#dlv1:checked~* .dl-s2,#dlv2:checked~* .dl-s1{opacity:0;visibility:hidden}
+#dlv1:checked~* .dl-s1,#dlv2:checked~* .dl-s2{opacity:1;visibility:visible}
 html{scroll-padding-top:72px}
 @media (max-width:700px){nav[aria-label="Navigation principale"] a[style*="#3C4A63"]{display:none!important}}
 .dl-num{font-variant-numeric:tabular-nums}
@@ -75,6 +78,8 @@ html{scroll-padding-top:72px}
 </div>
 </div>
 <div style="flex:1 1 520px;min-width:0">
+<input type="radio" name="dlver" id="dlv1" class="dl-vr" checked><input type="radio" name="dlver" id="dlv2" class="dl-vr">
+<div class="dl-seg" role="group" aria-label="Choisir la version" style="display:flex;justify-content:center;margin-bottom:8px"><div style="display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#E4E8EF"><label for="dlv1" class="dl-l1">V1 · Prototype</label><label for="dlv2" class="dl-l2">V2 · Plus légère</label></div></div>
 <div class="dl-swap" style="position:relative;aspect-ratio:730/600">
 <figure class="dl-s1" style="margin:0;position:absolute;inset:0"><img src="img/v1_cad.jpg" alt="DeepLook V1 : assemblage SolidWorks, châssis hexagonal, capsule centrale et six propulseurs" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%, #000 62%, transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%, #000 62%, transparent 100%)"></figure>
 <figure class="dl-s2" style="margin:0;position:absolute;inset:4% 0"><img src="img/v2_cut.png" alt="DeepLook V2 : coque monobloc transparente, trois propulseurs et caméra frontale" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(10,25,47,.18))"></figure>
