@@ -278,16 +278,85 @@ html{scroll-padding-top:72px}
 <script src="js/RoomEnvironment.js"></script>
 <script>
 
+function dlProcROV(T) {
+  var root = new T.Group(), n = 0;
+  function add(cat, geo, x, y, z, rx, ry, rz, parent) {
+    var m = new T.Mesh(geo, new T.MeshStandardMaterial()); m.name = cat + '__' + (n++);
+    m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, ry || 0, rz || 0);
+    (parent || root).add(m); return m;
+  }
+  var H = Math.PI / 2;
+  // capsule: clear tube along X (Ø110 x 400)
+  add('capsule', new T.CylinderGeometry(55, 55, 400, 48, 1, true), 0, 0, 0, 0, 0, H);
+  // aluminium end caps with grooves
+  [-1, 1].forEach(function (s) {
+    add('couvercle', new T.CylinderGeometry(58, 58, 22, 48), s * 211, 0, 0, 0, 0, H);
+    add('rail', new T.CylinderGeometry(52, 52, 8, 48), s * 226, 0, 0, 0, 0, H);
+    add('couvercle', new T.CylinderGeometry(58, 58, 6, 48), s * 238, 0, 0, 0, 0, H);
+  });
+  // camera dome + lens at the front
+  var dome = add('plexi', new T.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, H), 241, 0, 0, 0, 0, -H);
+  add('lentille', new T.CylinderGeometry(12, 14, 10, 24), 246, 0, 0, 0, 0, H);
+  // electronics inside the tube
+  add('pcb', new T.BoxGeometry(120, 3, 70), -90, -8, 0);
+  add('pcb2', new T.BoxGeometry(80, 3, 55), 40, -8, 0);
+  add('batterie', new T.BoxGeometry(110, 34, 52), 130, -28, 0);
+  add('pcb', new T.BoxGeometry(30, 14, 22), -110, 2, 10);
+  add('pcb2', new T.BoxGeometry(26, 10, 18), 30, 1, -14);
+  var wire = function (cat, pts) { add(cat, new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); })), 24, 2.2, 6)); };
+  wire('fil', [[-150, 5, -20], [-90, 30, 10], [-20, 25, -25], [60, 20, 15], [140, 5, -10]]);
+  wire('fil2', [[-140, 0, 25], [-60, 28, 30], [20, 32, 5], [90, 20, 28], [150, -5, 20]]);
+  wire('fil', [[-60, 10, -30], [0, 38, -10], [70, 30, -32]]);
+  // tether
+  // plexiglass chassis plate under the tube
+  var plate = new T.Shape(); plate.moveTo(-230, -80); plate.lineTo(230, -80); plate.lineTo(250, -40); plate.lineTo(250, 40); plate.lineTo(230, 80); plate.lineTo(-230, 80); plate.lineTo(-250, 40); plate.lineTo(-250, -40); plate.lineTo(-230, -80);
+  add('plexi', new T.ExtrudeGeometry(plate, { depth: 6, bevelEnabled: false }), 0, -64, 0, H, 0, 0);
+  // saddles holding the tube
+  [-120, 120].forEach(function (x) { add('rail', new T.BoxGeometry(18, 14, 110), x, -57, 0); });
+  // thruster factory
+  var nozzle = [[38, -32], [44, -32], [47, -20], [47, 22], [42, 32], [38, 32], [38, -32]].map(function (p) { return new T.Vector2(p[0], p[1]); });
+  var shroudG = new T.LatheGeometry(nozzle, 40), ringG = new T.TorusGeometry(46, 2.2, 8, 40);
+  var bodyG = new T.CylinderGeometry(13, 13, 36, 20), noseG = new T.ConeGeometry(13, 26, 20), bladeG = new T.BoxGeometry(30, 2, 12);
+  function thruster(x, y, z, rx, ry, rz) {
+    var g = new T.Group(); g.position.set(x, y, z); g.rotation.set(rx, ry, rz); root.add(g);
+    add('tuyere', shroudG, 0, 0, 0, 0, 0, 0, g);
+    add('accent', ringG, 0, 30, 0, H, 0, 0, g);
+    add('moteur', bodyG, 0, -8, 0, 0, 0, 0, g);
+    add('moteur', noseG, 0, -38, 0, Math.PI, 0, 0, g);
+    for (var i = 0; i < 3; i++) add('helice', bladeG, Math.cos(i * 2.094) * 18, 14, Math.sin(i * 2.094) * 18, 0.5, -i * 2.094, 0, g);
+    for (var j = 0; j < 3; j++) add('rail', new T.BoxGeometry(26, 3, 3), Math.cos(j * 2.094 + 1) * 25, -8, Math.sin(j * 2.094 + 1) * 25, 0, -(j * 2.094 + 1), 0, g);
+    return g;
+  }
+  // 4 vectored horizontal thrusters at the corners (axis in the XZ plane, 45°)
+  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) {
+    thruster(c[0] * 200, -30, c[1] * 135, 0, c[0] * c[1] * Math.PI / 4, H);
+    add('plexi', new T.BoxGeometry(60, 6, 40), c[0] * 205, -61, c[1] * 100);
+  });
+  // 2 vertical thrusters on the sides
+  [1, -1].forEach(function (s) {
+    thruster(0, -40, s * 150, 0, 0, 0);
+    add('plexi', new T.BoxGeometry(70, 6, 50), 0, -61, s * 110);
+  });
+  return root;
+}
 var DL_MODELS = {
   rov: {
-    url: 'models/rov.glb', rotX: -Math.PI / 2,
+    proc: dlProcROV, rotX: 0,
     cats: {
       plexi: ['Support de châssis', 'Plaques en plexiglass découpées au laser, 400 × 364 × 5 mm.', 0xCFF4FA],
-      capsule: ['Capsule étanche', 'Corps en PVC Ø 110 × 400 mm qui protège toute l’électronique.', 0x0E2A4A],
+      capsule: ['Capsule étanche', 'Tube transparent Ø 110 × 400 mm qui protège toute l’électronique.', 0xD8F6FC],
+      lentille: ['Caméra', '', 0x0A192F],
+      pcb: ['Électronique', '', 0x1F8A4C],
+      pcb2: ['Électronique', '', 0x1F5FBF],
+      batterie: ['Batterie', '', 0xF2B705],
+      fil: ['Câblage', '', 0xE8412C],
+      fil2: ['Câblage', '', 0xF08A24],
+      cable: ['Câble', '', 0xF4F6F8],
+      accent: ['Repères', '', 0x00E5FF],
       couvercle: ['Couvercles avant et arrière', 'Aluminium usiné Ø 110 mm avec gorges pour joints toriques.', 0xD3D8DD],
       moteur: ['Moteurs brushless', 'Six propulseurs pilotés par ESC : 4 horizontaux vectorisés, 2 verticaux.', 0x2B2F34],
-      helice: ['Hélices et tuyères', 'Pièces imprimées en PLA, conçues et validées en simulation CFD.', 0x0A192F],
-      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x00B8D4],
+      helice: ['Hélices et tuyères', 'Pièces imprimées en PLA, conçues et validées en simulation CFD.', 0x00B8D4],
+      tuyere: ['Carénages des propulseurs', 'Guident le flux d’eau pour plus de poussée.', 0x10161F],
       rail: ['Rails de fixation', 'Relient la capsule aux plaques du châssis.', 0xC2C8CE],
       support: ['Supports', 'Pièces de fixation.', 0x9AA3AB]
     }
@@ -310,6 +379,7 @@ var DL_GLTF = {};
 var DL_MOBILE = !!((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (window.innerWidth || 1200) < 820);
 function dlLoad(T, name, cb, err) {
   var c = DL_GLTF[name];
+  if (DL_MODELS[name].proc) { if (!c) { c = DL_GLTF[name] = { scene: DL_MODELS[name].proc(T), wait: [] }; c.scene.traverse(function (o) { if (o.isMesh) o.geometry.computeBoundingBox(); }); } cb(c.scene); return; }
   if (c && c.scene) { cb(c.scene); return; }
   if (c) { c.wait.push([cb, err]); return; }
   c = DL_GLTF[name] = { wait: [[cb, err]] };
@@ -349,14 +419,14 @@ class Component {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DL_MOBILE ? 1.25 : 1.5));
     renderer.setSize(w, h);
     renderer.outputEncoding = T.sRGBEncoding;
-    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
     el.appendChild(renderer.domElement);
     var scene = new T.Scene();
     if (!DL_MOBILE) { var pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new T.RoomEnvironment(), 0.04).texture; }
     else { scene.add(new T.AmbientLight(0xffffff, 0.55)); }
     var sun = new T.DirectionalLight(0xffffff, 1.4); sun.position.set(300, 800, 400); scene.add(sun);
     var rim = new T.DirectionalLight(0x00E5FF, 1.1); rim.position.set(-600, 200, -500); scene.add(rim);
-    scene.add(new T.HemisphereLight(0xffffff, 0xC9D1DD, 0.6));
+    scene.add(new T.HemisphereLight(0xffffff, 0xC9D1DD, 0.3));
     var camera = new T.PerspectiveCamera(32, w / h, 1, 20000);
     var v = { T: T, el: el, renderer: renderer, scene: scene, camera: camera, current: null, entry: null, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
     v.ro = new ResizeObserver(function () { var W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; renderer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix(); v.dirty = true; });
@@ -371,9 +441,9 @@ class Component {
     root.position.set(-c.x, -c.y, -c.z); group.updateMatrixWorld(true);
     var mats = {}, meshes = [], counts = {}, all = new T.Box3();
     Object.keys(def.cats).forEach(function (k) {
-      var glass = k === 'plexi' || k === 'plaque';
+      var glass = k === 'plexi' || k === 'plaque' || k === 'capsule';
       var metal = k === 'couvercle' || k === 'rail' || k === 'moteur';
-      mats[k] = new T.MeshStandardMaterial({ color: def.cats[k][2], metalness: metal ? 0.85 : 0.05, roughness: glass ? 0.1 : (metal ? 0.32 : 0.55), envMapIntensity: metal ? 1 : 0.35, transparent: glass, opacity: glass ? 0.22 : 1, depthWrite: !glass, side: T.DoubleSide });
+      mats[k] = new T.MeshStandardMaterial({ color: def.cats[k][2], metalness: metal ? 0.85 : 0.05, roughness: glass ? 0.1 : (metal ? 0.32 : 0.55), envMapIntensity: metal ? 1 : 0.25, transparent: glass, opacity: glass ? (k === 'capsule' ? 0.28 : 0.35) : 1, depthWrite: !glass, side: T.DoubleSide });
     });
     root.traverse(function (o) {
       if (!o.isMesh) return;
@@ -440,7 +510,7 @@ class Component {
         v.entry.group.rotation.y = -0.6 + p * Math.PI * 1.6 + tilt.x; v.entry.group.rotation.x = tilt.y;
         v.entry.group.position.y = 0;
         var vf = v.camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * v.camera.aspect);
-        var d = R / Math.sin(Math.min(vf, hf) / 2) * 0.86;
+        var d = R / Math.sin(Math.min(vf, hf) / 2) * (DL_MOBILE ? 0.95 : 0.86);
         v.camera.position.set(0, d * (0.38 - 0.2 * p), d);
         v.camera.lookAt(0, 0, 0);
       }
